@@ -57,7 +57,6 @@ SEED = [
                 ("numbers", "Numbers", "🔢"),
                 ("days", "Days of the week", "📅"),
                 ("months", "Months", "🗓️"),
-                ("years", "Years", "⏳"),
                 ("clothes", "Clothes", "👕"),
                 ("food", "Food", "🍽️"),
                 ("colors", "Colors", "🎨"),
@@ -113,6 +112,7 @@ def engine():
     url = _url()
     eng = create_engine(url, pool_pre_ping=True, pool_recycle=300)
     init(eng)
+    prune_removed_categories(eng)
     run_imports(eng)
     return eng
 
@@ -140,6 +140,20 @@ def init(eng) -> None:
                         "INSERT INTO categories (group_id, slug, name, icon, position) VALUES (:g,:s,:n,:i,:p) "
                         "ON CONFLICT (group_id, slug) DO UPDATE SET name=:n, icon=:i, position=:p"),
                         {"g": gid, "s": slug, "n": name, "i": icon, "p": ci})
+
+
+def prune_removed_categories(eng) -> None:
+    """Delete categories that were dropped from SEED, but only if they hold no words."""
+    keep = {(lang["code"], g["slug"], slug)
+            for lang in SEED for g in lang["groups"] for slug, _, _ in g["categories"]}
+    with eng.begin() as c:
+        rows = c.execute(text(
+            "SELECT c.id, l.code, g.slug, c.slug FROM categories c "
+            "JOIN groups g ON g.id=c.group_id JOIN languages l ON l.id=g.language_id")).all()
+        for cid, lcode, gslug, cslug in rows:
+            if (lcode, gslug, cslug) not in keep:
+                c.execute(text("DELETE FROM categories WHERE id=:i AND NOT EXISTS "
+                               "(SELECT 1 FROM words WHERE category_id=:i)"), {"i": cid})
 
 
 def _rows(sql, **params):
