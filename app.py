@@ -9,9 +9,9 @@ st.set_page_config(page_title="Triolingo", page_icon="📚", layout="centered")
 st.markdown("""
 <style>
 .block-container {max-width: 860px; padding-top: 2rem; padding-bottom: 6rem;}
-.st-key-backbtn {position: fixed; bottom: 1rem; left: 1rem; z-index: 1000; width: auto;}
-.st-key-backbtn button {height: 3rem; padding: 0 1.2rem; border-radius: .75rem; font-weight: 600;
-  background: #111827; color: #fff; border: 0; box-shadow: 0 2px 10px rgba(0,0,0,.3);}
+.st-key-backbtn {position: fixed; bottom: 0; left: 0; z-index: 1000; width: auto;}
+.st-key-backbtn button {height: 2.7rem; min-height: 0; padding: 0 1.2rem; border-radius: 0 .6rem 0 0; font-weight: 600;
+  background: #111827; color: #fff; border: 0; box-shadow: none;}
 .st-key-backbtn button:hover, .st-key-backbtn button:active {background: #374151; color: #fff;}
 .st-key-backbtn button p {font-size: 1rem;}
 .big {font-size: 3rem; line-height: 1;}
