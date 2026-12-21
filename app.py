@@ -1,5 +1,4 @@
 import html
-import random
 
 import streamlit as st
 
@@ -125,31 +124,19 @@ st.caption(f"{lang['flag']} {lang['name']} · {g['name']}")
 
 items = db.words(cat["id"])
 
-c1, c2, c3 = st.columns(3)
-mode = c1.radio("Show", ["Both", f"{lang['name']} only", "Translation only"], horizontal=False)
-shuffle = c2.toggle("Shuffle", key=f"shuf{cat['id']}")
-reveal = c3.toggle("Reveal hidden side", key=f"rev{cat['id']}")
-edit = st.toggle("Edit mode (show delete buttons)", key=f"edit{cat['id']}")
-
-if shuffle:
-    seed = ss.setdefault(f"seed{cat['id']}", random.random())
-    items = random.Random(seed).sample(items, len(items))
-    st.button("🔀 Reshuffle", on_click=lambda: ss.update({f"seed{cat['id']}": random.random()}))
+mode = st.radio("Show", ["Both", f"{lang['name']} only", "Translation only"], horizontal=True)
 
 if not items:
     st.info("No words here yet. They will appear once imported — or add one below.")
 else:
     st.markdown(f"<div class='muted'>{plural(len(items))}</div>", unsafe_allow_html=True)
     for w in items:
-        show_term = mode != "Translation only" or reveal
-        show_tr = mode != f"{lang['name']} only" or reveal
+        show_term = mode != "Translation only"
+        show_tr = mode != f"{lang['name']} only"
         st.markdown(card_html(html.escape(w["term"]) if show_term else "•••",
                               html.escape(w["translation"]) if show_tr else "•••",
-                              w["notes"] if (show_term and show_tr) or reveal else ""),
+                              w["notes"] if show_term and show_tr else ""),
                     unsafe_allow_html=True)
-        if edit:
-            st.button(f"🗑️ Delete “{w['term']}”", key=f"del{w['id']}",
-                      on_click=db.delete_word, args=(w["id"],))
 
 with st.expander("➕ Add a word"):
     with st.form(f"add{cat['id']}", clear_on_submit=True):
