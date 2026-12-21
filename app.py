@@ -109,15 +109,16 @@ def card_html(term, translation, notes):
 PRONOUN_EXTRAS = "on = we / one (subject) · y = there / to it · en = of it / some"
 
 
-def pronoun_table_html(items):
-    """Pronoun types as columns, persons as rows. Each word's notes are 'Type=form|Type=form'."""
-    parsed = [(w["term"], w["translation"], dict(p.split("=", 1) for p in w["notes"].split("|") if "=" in p))
+def pronoun_table_html(items, first_header="Person"):
+    """Types as columns, persons/owners as rows. Each word's notes are '[TABLE:]Type=form|Type=form'."""
+    parsed = [(w["term"], w["translation"],
+               dict(p.split("=", 1) for p in w["notes"].removeprefix("TABLE:").split("|") if "=" in p))
               for w in items]
     if not parsed:
         return ""
     heads = list(parsed[0][2])
     e = html.escape
-    out = "<div class='ptable-wrap'><table class='ptable'><thead><tr><th>Person</th>"
+    out = f"<div class='ptable-wrap'><table class='ptable'><thead><tr><th>{e(first_header)}</th>"
     out += "".join(f"<th>{e(h)}</th>" for h in heads) + "</tr></thead><tbody>"
     for _term, english, forms in parsed:
         out += f"<tr><td class='who'>{e(english)}</td>" + "".join(
@@ -188,6 +189,13 @@ if cat["slug"] == "pronouns":
     st.caption(PRONOUN_EXTRAS)
     st.stop()
 
+is_poss = cat["slug"] == "possessive"
+if is_poss:
+    table_items = [w for w in items if w["notes"].startswith("TABLE:")]
+    items = [w for w in items if not w["notes"].startswith("TABLE:")]
+    st.subheader("Possessive adjectives")
+    st.caption("Come before a noun: mon livre (my book)")
+
 LANG_ONLY, TR_ONLY = lang["name"], "Translation"
 mode = st.segmented_control("Show", ["Both", LANG_ONLY, TR_ONLY], default="Both",
                             key="show_mode", width="stretch") or "Both"
@@ -203,6 +211,11 @@ else:
                               html.escape(w["translation"]) if show_tr else "•••",
                               w["notes"] if show_term and show_tr else ""),
                     unsafe_allow_html=True)
+
+if is_poss:
+    st.subheader("Possessive pronouns")
+    st.caption("Replace the noun: ce livre est le mien (this book is mine)")
+    st.markdown(pronoun_table_html(table_items, "Owner"), unsafe_allow_html=True)
 
 with st.expander("➕ Add a word"):
     with st.form(f"add{cat['id']}", clear_on_submit=True):

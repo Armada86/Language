@@ -83,8 +83,8 @@ SEED = [
             {"slug": "pronouns", "name": "Pronouns", "icon": "👤", "categories": [
                 ("pronouns", "Pronouns", "👤"),
             ]},
-            {"slug": "possessive", "name": "Possessive pronouns", "icon": "🤝", "categories": [
-                ("possessive", "Possessive pronouns", "🤝"),
+            {"slug": "possessive", "name": "Possessives", "icon": "🤝", "categories": [
+                ("possessive", "Possessive adjectives & pronouns", "🤝"),
             ]},
         ],
     },
@@ -213,6 +213,7 @@ IMPORTS = [
     ("import_fr_v2", "fr", _DATA / "french_words_v2.json"),  # words missing from v1
     ("import_fr_v3", "fr", _DATA / "french_words_v3.json"),  # numbers 0-100, 12 months
     ("import_fr_v4", "fr", _DATA / "french_words_v4.json"),  # pronoun table
+    ("import_fr_v5", "fr", _DATA / "french_words_v5.json"),  # possessive pronoun table
 ]
 # Imports whose words are only added when the category doesn't already have that term.
 SKIP_EXISTING = {"import_fr_v3"}
