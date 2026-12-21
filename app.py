@@ -124,7 +124,7 @@ st.button(f"← {lang['name']}", on_click=go, args=(lang["id"],))
 st.title(f"{cat['icon']} {cat['name']}")
 st.caption(f"{lang['flag']} {lang['name']} · {g['name']}")
 
-items = db.words(cat["id"])
+items = db.sort_words(cat["slug"], db.words(cat["id"]))
 
 LANG_ONLY, TR_ONLY = lang["name"], "Translation"
 mode = st.segmented_control("Show", ["Both", LANG_ONLY, TR_ONLY], default="Both",
