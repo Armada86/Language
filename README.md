@@ -11,3 +11,6 @@ Edit the `SEED` list in `db.py` to add languages/groups/categories; it syncs on 
 3. Main file: `app.py`. Tables are created automatically on first run.
 
 Local: `pip install -r requirements.txt && streamlit run app.py`.
+
+## Add word button
+On a language page, **➕ Add word** files a new word automatically: Claude finds the category and translation (and the present tense for verbs). Set `ANTHROPIC_API_KEY` in the app's secrets (optionally `ANTHROPIC_MODEL`). Without a key the dialog asks you to pick the category and translation yourself.

@@ -2,6 +2,7 @@ import html
 
 import streamlit as st
 
+import classify
 import db
 
 st.set_page_config(page_title="Triolingo", page_icon="📚", layout="centered")
@@ -60,6 +61,8 @@ details.card.rv > summary::after {content: "Reveal"; transform: translateY(-50%)
 details.card.rv[open] > summary::after {content: "Hide"; transform: translateY(-50%); color: #6b7280; border-color: rgba(128,128,128,.5);}
 details.card.rv > summary {padding-right: 5.5rem;}
 details.card .revealed {margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed rgba(128,128,128,.4);}
+.st-key-addword button, .st-key-addword button:hover, .st-key-addword button:focus {
+  background: #16a34a !important; border-color: #16a34a !important; color: #fff !important; font-weight: 600;}
 table.conj {border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 360px; font-size: .95rem;}
 table.conj td {padding: .15rem .5rem; border-top: 1px solid rgba(128,128,128,.25);}
 table.conj td:first-child {color: #6b7280; width: 38%;}
@@ -140,6 +143,61 @@ def pronoun_table_html(items, first_header="Person"):
     return out + "</tbody></table></div>"
 
 
+@st.dialog("Add a word")
+def add_word_dialog(lang, tree):
+    ss.setdefault("nw", 0)
+    all_cats = [{"id": c["id"], "slug": c["slug"], "name": c["name"], "group": g["name"], "icon": c["icon"]}
+                for g in tree for c in g["categories"]]
+    addable = [c for c in all_cats if c["slug"] not in classify.NOT_ADDABLE]
+    by_slug = {c["slug"]: c for c in addable}
+
+    done = ss.get("added")
+    if done:
+        st.success(f"✅ Word added: **{done['term']}** — {done['translation']}  \n"
+                   f"{done['icon']} {done['category']}")
+        if st.button("↩ Undo", key="undo_add"):
+            db.delete_word(done["id"])
+            ss.added = None
+            st.rerun(scope="fragment")
+
+    word = st.text_input(f"Word or phrase ({lang['name']} or English)", key=f"newword_{ss.nw}")
+    ai = classify.available()
+    if ai:
+        st.caption("The category and translation are found automatically.")
+    else:
+        st.info("Automatic category and translation need an `ANTHROPIC_API_KEY` in the app's secrets. "
+                "Until then, choose them yourself.")
+        label = {c["slug"]: f"{c['group']} › {c['name']}" for c in addable}
+        manual_cat = st.selectbox("Category", list(label), format_func=label.get)
+        manual_tr = st.text_input("Translation", key=f"newtr_{ss.nw}")
+
+    if st.button("Add", type="primary", key="do_add", use_container_width=True):
+        if not word.strip():
+            st.warning("Type a word first.")
+            return
+        try:
+            if ai:
+                with st.spinner("Finding the category and translation…"):
+                    r = classify.classify_word(word.strip(), lang["name"], all_cats)
+            else:
+                if not manual_tr.strip():
+                    st.warning("Add the translation too.")
+                    return
+                r = {"term": word.strip(), "translation": manual_tr.strip(), "category": manual_cat, "notes": ""}
+        except Exception as e:  # noqa: BLE001
+            st.error(f"Couldn't add the word: {e}")
+            return
+        cat = by_slug[r["category"]]
+        if db.word_exists(cat["id"], r["term"]):
+            st.warning(f"“{r['term']}” is already in {cat['name']}.")
+            return
+        new_id = db.add_word(cat["id"], r["term"], r["translation"], r["notes"])
+        ss.added = {"id": new_id, "term": r["term"], "translation": r["translation"],
+                    "category": f"{cat['group']} › {cat['name']}", "icon": cat["icon"]}
+        ss.nw += 1
+        st.rerun(scope="fragment")
+
+
 # ---- connection check ------------------------------------------------------
 try:
     db.engine()
@@ -178,6 +236,9 @@ if ss.cat_id not in cats:
     ss.cat_id = None
     st.button("← All languages", key="backbtn", on_click=go)
     st.title(f"{lang['flag']} {lang['name']}")
+    if st.button("➕ Add word", key="addword", use_container_width=True):
+        ss.added = None
+        add_word_dialog(lang, tree)
     for g in tree:
         st.subheader(f"{g['icon']} {g['name']}")
         cs = g["categories"]
