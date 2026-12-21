@@ -40,6 +40,14 @@ st.markdown("""
 [class*="st-key-tile_"] button p:last-child {opacity: .65; margin-top: .25rem;}
 div[data-testid="stHorizontalBlock"]:has([class*="st-key-tile_"]) {flex-wrap: nowrap; gap: .6rem;}
 div[data-testid="stHorizontalBlock"]:has([class*="st-key-tile_"]) > div[data-testid="stColumn"] {min-width: 0;}
+details.card > summary {cursor: pointer; list-style: none; position: relative; padding-right: 1.6rem;}
+details.card > summary::-webkit-details-marker {display: none;}
+details.card > summary::after {content: "▾"; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  font-size: 1.1rem; opacity: .6; transition: transform .15s;}
+details.card[open] > summary::after {transform: translateY(-50%) rotate(180deg);}
+[class*="st-key-langcard"] button, [class*="st-key-langcard"] button:hover, [class*="st-key-langcard"] button:focus,
+[class*="st-key-langcard"] button:active {background: #16a34a !important; border-color: #16a34a !important; color: #fff !important;}
+[class*="st-key-langcard"] button:hover {background: #15803d !important; border-color: #15803d !important;}
 table.conj {border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 360px; font-size: .95rem;}
 table.conj td {padding: .15rem .5rem; border-top: 1px solid rgba(128,128,128,.25);}
 table.conj td:first-child {color: #6b7280; width: 38%;}
@@ -79,13 +87,14 @@ def conjugation_rows(notes):
 
 def card_html(term, translation, notes):
     e = html.escape
-    out = f"<div class='card'><div class='head'><span class='term'>{term}</span>" \
-          f"<span class='tr'>{translation}</span></div>"
+    head = f"<span class='term'>{term}</span><span class='tr'>{translation}</span>"
     rows = conjugation_rows(notes)
     if rows:
-        out += "<table class='conj'>" + "".join(
+        table = "<table class='conj'>" + "".join(
             f"<tr><td>{e(p)}</td><td>{e(f)}</td></tr>" for p, f in rows) + "</table>"
-    elif notes:
+        return (f"<details class='card'><summary class='head'>{head}</summary>{table}</details>")
+    out = f"<div class='card'><div class='head'>{head}</div>"
+    if notes:
         out += f"<div class='note'>{e(notes)}</div>"
     return out + "</div>"
 
