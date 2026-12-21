@@ -24,6 +24,17 @@ st.markdown("""
 [class*="st-key-langcard"] button {width: 4.2rem; height: 4.2rem; padding: 0; border-radius: .9rem;}
 [class*="st-key-langcard"] button p {font-size: 1.8rem;}
 .lang-name {font-size: 1.6rem; font-weight: 700; line-height: 1.2;}
+[class*="st-key-tile_"] button {aspect-ratio: 1 / 1; height: auto; padding: .4rem; border-radius: .9rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;}
+[class*="st-key-tile_"] button > div, [class*="st-key-tile_"] button > div > span {display: block; width: 100%;}
+[class*="st-key-tile_"] button div[data-testid="stMarkdownContainer"] {display: block; width: 100%;}
+[class*="st-key-tile_"] button p {display: block; white-space: normal; margin: 0; line-height: 1.15; text-align: center; font-size: .75rem;
+  overflow-wrap: anywhere; hyphens: auto;}
+[class*="st-key-tile_"] button p:first-child {font-size: 2.2rem; margin-bottom: .3rem;}
+[class*="st-key-tile_"] button p:nth-child(2) {font-size: .88rem;}
+[class*="st-key-tile_"] button p:last-child {opacity: .65; margin-top: .25rem;}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-tile_"]) {flex-wrap: nowrap; gap: .6rem;}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-tile_"]) > div[data-testid="stColumn"] {min-width: 0;}
 table.conj {border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 360px; font-size: .95rem;}
 table.conj td {padding: .15rem .5rem; border-top: 1px solid rgba(128,128,128,.25);}
 table.conj td:first-child {color: #6b7280; width: 38%;}
@@ -115,14 +126,13 @@ if ss.cat_id not in cats:
     for g in tree:
         st.subheader(f"{g['icon']} {g['name']}")
         cs = g["categories"]
-        cols = st.columns(3)
-        for i, c in enumerate(cs):
-            with cols[i % 3].container(border=True):
-                st.markdown(f"**{c['icon']} {c['name']}**")
-                st.markdown(f"<div class='muted'>{plural(c['word_count'])}</div>",
-                            unsafe_allow_html=True)
-                st.button("Revise", key=f"cat{c['id']}", on_click=go,
-                          args=(lang["id"], c["id"]), use_container_width=True)
+        for row in range(0, len(cs), 3):
+            cols = st.columns(3)
+            for col, c in zip(cols, cs[row:row + 3]):
+                n = c["word_count"]
+                col.button(f"{c['icon']}\n\n**{c['name']}**\n\n{plural(n)}",
+                           key=f"tile_{c['id']}", on_click=go, args=(lang["id"], c["id"]),
+                           use_container_width=True)
     st.stop()
 
 # ---- category page: revision ------------------------------------------------
