@@ -4,7 +4,7 @@ import streamlit as st
 
 import db
 
-st.set_page_config(page_title="Word Repository", page_icon="📚", layout="centered")
+st.set_page_config(page_title="Triolingo", page_icon="📚", layout="centered")
 
 st.markdown("""
 <style>
@@ -18,6 +18,12 @@ st.markdown("""
 .card .note {color: #6b7280; font-size: .85rem; margin-top: .3rem;}
 [data-testid="stButtonGroup"] button {min-height: 3.2rem;}
 [data-testid="stButtonGroup"] button p {font-size: 1.1rem; font-weight: 600;}
+[class*="st-key-langcard"] [data-testid="stHorizontalBlock"] {flex-wrap: nowrap; gap: .75rem;}
+[class*="st-key-langcard"] [data-testid="stColumn"] {min-width: 0;}
+[class*="st-key-langcard"] [data-testid="stColumn"]:last-child {display: flex; justify-content: flex-end;}
+[class*="st-key-langcard"] button {width: 4.2rem; height: 4.2rem; padding: 0; border-radius: .9rem;}
+[class*="st-key-langcard"] button p {font-size: 1.8rem;}
+.lang-name {font-size: 1.6rem; font-weight: 700; line-height: 1.2;}
 table.conj {border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 360px; font-size: .95rem;}
 table.conj td {padding: .15rem .5rem; border-top: 1px solid rgba(128,128,128,.25);}
 table.conj td:first-child {color: #6b7280; width: 38%;}
@@ -72,7 +78,7 @@ def card_html(term, translation, notes):
 try:
     db.engine()
 except Exception as e:  # noqa: BLE001
-    st.title("📚 Word Repository")
+    st.title("📚 Triolingo")
     st.error("Can't reach the database.")
     st.markdown("Set `DATABASE_URL` (your Neon connection string) in Streamlit **Secrets** "
                 "— see `.streamlit/secrets.toml.example`.")
@@ -84,16 +90,17 @@ langs = {l["id"]: l for l in db.languages()}
 # ---- dashboard: language selection ----------------------------------------
 if ss.lang_id not in langs:
     go()
-    st.title("📚 Word Repository")
+    st.title("📚 Triolingo")
     st.caption("Pick a language to start revising.")
-    cols = st.columns(3)
-    for i, l in enumerate(langs.values()):
-        with cols[i % 3].container(border=True):
-            st.markdown(f"<div class='big'>{l['flag']}</div>", unsafe_allow_html=True)
-            st.subheader(l["name"])
-            st.markdown(f"<div class='muted'>{plural(l['word_count'])}</div>", unsafe_allow_html=True)
-            st.button("Open", key=f"lang{l['id']}", on_click=go, args=(l["id"],),
-                      use_container_width=True)
+    for l in langs.values():
+        with st.container(border=True, key=f"langcard{l['id']}"):
+            c_flag, c_name, c_btn = st.columns([1, 3, 1.3], vertical_alignment="center")
+            c_flag.markdown(f"<div class='big'>{l['flag']}</div>", unsafe_allow_html=True)
+            c_name.markdown(f"<div class='lang-name'>{l['name']}</div>"
+                            f"<div class='muted'>{plural(l['word_count'])}</div>",
+                            unsafe_allow_html=True)
+            c_btn.button("➜", key=f"lang{l['id']}", on_click=go, args=(l["id"],),
+                         help=f"Open {l['name']}", type="primary")
     st.stop()
 
 lang = langs[ss.lang_id]
