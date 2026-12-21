@@ -229,7 +229,7 @@ if ss.lang_id not in langs:
         with st.container(border=True, key=f"langcard{l['id']}"):
             c_flag, c_name, c_btn = st.columns([1, 3, 1.3], vertical_alignment="center")
             c_flag.markdown(f"<div class='big'>{l['flag']}</div>", unsafe_allow_html=True)
-            c_name.markdown(f"<div class='lang-name'>{l['name']}</div>"
+            c_name.markdown(f"<div class='lang-name'>{l['native_name'] or l['name']}</div>"
                             f"<div class='muted'>{plural(l['word_count'])}</div>",
                             unsafe_allow_html=True)
             c_btn.button("➜", key=f"lang{l['id']}", on_click=go, args=(l["id"],),

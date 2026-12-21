@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS words (
     created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+ALTER TABLE languages ADD COLUMN IF NOT EXISTS native_name TEXT NOT NULL DEFAULT '';
 CREATE INDEX IF NOT EXISTS idx_words_category ON words(category_id);
 """
 
@@ -50,7 +51,7 @@ CREATE INDEX IF NOT EXISTS idx_words_category ON words(category_id);
 # synced into the database on startup without touching existing words.
 SEED = [
     {
-        "code": "fr", "name": "French", "flag": "🇫🇷",
+        "code": "fr", "name": "French", "native": "Français", "flag": "🇫🇷",
         "groups": [
             {"slug": "names", "name": "Names", "icon": "🏷️", "categories": [
                 ("nouns", "Nouns", "📦"),
@@ -123,9 +124,10 @@ def init(eng) -> None:
             c.execute(text(stmt))
         for li, lang in enumerate(SEED):
             c.execute(text(
-                "INSERT INTO languages (code, name, flag, position) VALUES (:c,:n,:f,:p) "
-                "ON CONFLICT (code) DO UPDATE SET name=:n, flag=:f, position=:p"),
-                {"c": lang["code"], "n": lang["name"], "f": lang["flag"], "p": li})
+                "INSERT INTO languages (code, name, native_name, flag, position) VALUES (:c,:n,:nn,:f,:p) "
+                "ON CONFLICT (code) DO UPDATE SET name=:n, native_name=:nn, flag=:f, position=:p"),
+                {"c": lang["code"], "n": lang["name"], "nn": lang.get("native", lang["name"]),
+                 "f": lang["flag"], "p": li})
             lid = c.execute(text("SELECT id FROM languages WHERE code=:c"),
                             {"c": lang["code"]}).scalar_one()
             for gi, g in enumerate(lang["groups"]):
