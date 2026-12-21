@@ -8,7 +8,12 @@ st.set_page_config(page_title="Triolingo", page_icon="📚", layout="centered")
 
 st.markdown("""
 <style>
-.block-container {max-width: 860px; padding-top: 2rem;}
+.block-container {max-width: 860px; padding-top: 2rem; padding-bottom: 6rem;}
+.st-key-backbtn {position: fixed; bottom: 1rem; left: 1rem; z-index: 1000; width: auto;}
+.st-key-backbtn button {height: 3rem; padding: 0 1.2rem; border-radius: .75rem; font-weight: 600;
+  background: #111827; color: #fff; border: 0; box-shadow: 0 2px 10px rgba(0,0,0,.3);}
+.st-key-backbtn button:hover, .st-key-backbtn button:active {background: #374151; color: #fff;}
+.st-key-backbtn button p {font-size: 1rem;}
 .big {font-size: 3rem; line-height: 1;}
 .muted {color: #6b7280; font-size: .9rem;}
 .card {border: 1px solid rgba(128,128,128,.3); border-radius: .6rem; padding: .7rem .9rem; margin-bottom: .6rem;}
@@ -121,7 +126,7 @@ cats = {c["id"]: (g, c) for g in tree for c in g["categories"]}
 # ---- language page: groups and categories ---------------------------------
 if ss.cat_id not in cats:
     ss.cat_id = None
-    st.button("← All languages", on_click=go)
+    st.button("← All languages", key="backbtn", on_click=go)
     st.title(f"{lang['flag']} {lang['name']}")
     for g in tree:
         st.subheader(f"{g['icon']} {g['name']}")
@@ -137,7 +142,7 @@ if ss.cat_id not in cats:
 
 # ---- category page: revision ------------------------------------------------
 g, cat = cats[ss.cat_id]
-st.button(f"← {lang['name']}", on_click=go, args=(lang["id"],))
+st.button(f"← {lang['name']}", key="backbtn", on_click=go, args=(lang["id"],))
 st.title(f"{cat['icon']} {cat['name']}")
 st.caption(f"{lang['flag']} {lang['name']} · {g['name']}")
 
