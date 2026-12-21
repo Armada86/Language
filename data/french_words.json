@@ -1,0 +1,3804 @@
+{
+ "nouns": [
+  [
+   "colis",
+   "package",
+   ""
+  ],
+  [
+   "boîte aux lettres",
+   "mailbox",
+   ""
+  ],
+  [
+   "carte postale",
+   "postcard, postcards",
+   ""
+  ],
+  [
+   "la queue",
+   "a line",
+   ""
+  ],
+  [
+   "poste",
+   "post",
+   ""
+  ],
+  [
+   "timbre",
+   "(he/she/it) stamps, (you) put a stamp on!, tone",
+   ""
+  ],
+  [
+   "rendez-vous",
+   "appointment, date, meeting",
+   ""
+  ],
+  [
+   "réveil",
+   "alarm clock",
+   ""
+  ],
+  [
+   "montagne",
+   "mountain, mountains, mont",
+   ""
+  ],
+  [
+   "degré",
+   "level, degree, grades",
+   ""
+  ],
+  [
+   "téléphone",
+   "telephone, phone, call",
+   ""
+  ],
+  [
+   "réponse",
+   "answer",
+   ""
+  ],
+  [
+   "phrase",
+   "sentence",
+   ""
+  ],
+  [
+   "exercice",
+   "exercise, year's",
+   ""
+  ],
+  [
+   "dictionnaire",
+   "dictionary",
+   ""
+  ],
+  [
+   "mot",
+   "note, word",
+   ""
+  ],
+  [
+   "examen",
+   "quiz, exam, test",
+   ""
+  ],
+  [
+   "une pause",
+   "break",
+   ""
+  ],
+  [
+   "toilettes",
+   "restroom",
+   ""
+  ],
+  [
+   "problème",
+   "problem",
+   ""
+  ],
+  [
+   "ordinateur",
+   "computer",
+   ""
+  ],
+  [
+   "couloir",
+   "hallway, hall, aisle",
+   ""
+  ],
+  [
+   "wifi",
+   "wifi",
+   ""
+  ],
+  [
+   "festival",
+   "festival",
+   ""
+  ],
+  [
+   "chanson",
+   "song, song's",
+   ""
+  ],
+  [
+   "instrument",
+   "instrument",
+   ""
+  ],
+  [
+   "rock",
+   "rock",
+   ""
+  ],
+  [
+   "batterie",
+   "battery, drums, camera's",
+   ""
+  ],
+  [
+   "guitare",
+   "guitar",
+   ""
+  ],
+  [
+   "violon",
+   "violin",
+   ""
+  ],
+  [
+   "piano",
+   "piano",
+   ""
+  ],
+  [
+   "jazz",
+   "jazz",
+   ""
+  ],
+  [
+   "moto",
+   "motorcycle, motorcycle's",
+   ""
+  ],
+  [
+   "salle de sport",
+   "gym",
+   ""
+  ],
+  [
+   "natation",
+   "swim",
+   ""
+  ],
+  [
+   "basket",
+   "basketball",
+   ""
+  ],
+  [
+   "frigo",
+   "fridge",
+   ""
+  ],
+  [
+   "rivière",
+   "river, stream's",
+   ""
+  ],
+  [
+   "fleur",
+   "flower",
+   ""
+  ],
+  [
+   "nom",
+   "name, last name, name's",
+   ""
+  ],
+  [
+   "truc",
+   "thing",
+   ""
+  ],
+  [
+   "couleur",
+   "color",
+   ""
+  ],
+  [
+   "taille",
+   "height, size",
+   ""
+  ],
+  [
+   "question",
+   "question",
+   ""
+  ],
+  [
+   "soirée",
+   "party, evening, evenings",
+   ""
+  ],
+  [
+   "bar",
+   "bar, bar's, café's",
+   ""
+  ],
+  [
+   "plage",
+   "beach",
+   ""
+  ],
+  [
+   "train",
+   "train",
+   ""
+  ],
+  [
+   "musée",
+   "musée, museum's, museum",
+   ""
+  ],
+  [
+   "village",
+   "village",
+   ""
+  ],
+  [
+   "église",
+   "church, church's",
+   ""
+  ],
+  [
+   "blague",
+   "joke, kidding, prank",
+   ""
+  ],
+  [
+   "arbre",
+   "tree, tree's",
+   ""
+  ],
+  [
+   "hôtel",
+   "hotel, hôtel, hotel's",
+   ""
+  ],
+  [
+   "ticket de caisse",
+   "receipt",
+   ""
+  ],
+  [
+   "choix",
+   "choice",
+   ""
+  ],
+  [
+   "musique",
+   "music, music's",
+   ""
+  ],
+  [
+   "groupe",
+   "band, group, band's",
+   ""
+  ],
+  [
+   "album",
+   "album, volume",
+   ""
+  ],
+  [
+   "roman",
+   "novel, novel's",
+   ""
+  ],
+  [
+   "tablette",
+   "tablet, tablet's",
+   ""
+  ],
+  [
+   "couverture",
+   "blanket, cover",
+   ""
+  ],
+  [
+   "bouteille",
+   "bottle",
+   ""
+  ],
+  [
+   "vol",
+   "theft, robbery, flight",
+   ""
+  ],
+  [
+   "climatisation",
+   "air conditioning, conditioning",
+   ""
+  ],
+  [
+   "film",
+   "movie, film, movie's",
+   ""
+  ],
+  [
+   "cinéma",
+   "film's, movie theater, cinema",
+   ""
+  ],
+  [
+   "concert",
+   "concert",
+   ""
+  ],
+  [
+   "yoga",
+   "yoga",
+   ""
+  ],
+  [
+   "télé",
+   "TV",
+   ""
+  ],
+  [
+   "série",
+   "TV series, series, set",
+   ""
+  ],
+  [
+   "ballon",
+   "ball, balloon",
+   ""
+  ],
+  [
+   "équipe",
+   "team's, team, team's",
+   ""
+  ],
+  [
+   "stade",
+   "stadium",
+   ""
+  ],
+  [
+   "foot",
+   "soccer",
+   ""
+  ],
+  [
+   "sport",
+   "sports, exercise, sport",
+   ""
+  ],
+  [
+   "rugby",
+   "rugby",
+   ""
+  ],
+  [
+   "match",
+   "match, game",
+   ""
+  ],
+  [
+   "leçon",
+   "lesson",
+   ""
+  ],
+  [
+   "cours",
+   "class",
+   ""
+  ],
+  [
+   "maths",
+   "math",
+   ""
+  ],
+  [
+   "géographie",
+   "geography",
+   ""
+  ],
+  [
+   "cahier",
+   "notebook",
+   ""
+  ],
+  [
+   "vacances",
+   "holiday",
+   ""
+  ],
+  [
+   "langue",
+   "language, tongue",
+   ""
+  ],
+  [
+   "lit",
+   "reads, is reading, bed",
+   ""
+  ],
+  [
+   "supermarché",
+   "supermarket",
+   ""
+  ],
+  [
+   "piscine",
+   "pool, swimming pool",
+   ""
+  ],
+  [
+   "travail",
+   "work, d'oeuvre, essay's",
+   ""
+  ],
+  [
+   "hôpital",
+   "hospital",
+   ""
+  ],
+  [
+   "entreprise",
+   "business, company, business's",
+   ""
+  ],
+  [
+   "plan",
+   "plan's, map, front",
+   ""
+  ],
+  [
+   "gare",
+   "park, parks, station",
+   ""
+  ],
+  [
+   "vélo",
+   "bike",
+   ""
+  ],
+  [
+   "anniversaire",
+   "anniversary, birthday, birthday's",
+   ""
+  ],
+  [
+   "idée",
+   "idea, thought",
+   ""
+  ],
+  [
+   "serviette",
+   "napkin, towel",
+   ""
+  ],
+  [
+   "fourchette",
+   "fork, wishbone, frog",
+   ""
+  ],
+  [
+   "tasse",
+   "cup, mug",
+   ""
+  ],
+  [
+   "placard",
+   "closet, cupboard, cabinet",
+   ""
+  ],
+  [
+   "couteau",
+   "knife",
+   ""
+  ],
+  [
+   "lac",
+   "lake",
+   ""
+  ],
+  [
+   "euro",
+   "euro, euros",
+   ""
+  ],
+  [
+   "réunion",
+   "meeting",
+   ""
+  ],
+  [
+   "cafétéria",
+   "cafeteria",
+   ""
+  ],
+  [
+   "pause",
+   "break",
+   ""
+  ],
+  [
+   "avion",
+   "plane",
+   ""
+  ],
+  [
+   "aéroport",
+   "airport",
+   ""
+  ],
+  [
+   "passeport",
+   "passport",
+   ""
+  ],
+  [
+   "billet",
+   "ticket",
+   ""
+  ],
+  [
+   "assiette",
+   "plate",
+   ""
+  ],
+  [
+   "fête",
+   "party",
+   ""
+  ],
+  [
+   "cadeau",
+   "gift",
+   ""
+  ],
+  [
+   "chambre",
+   "rooms', bedroom's, room",
+   ""
+  ],
+  [
+   "porte",
+   "door",
+   ""
+  ],
+  [
+   "station de métro",
+   "subway station",
+   ""
+  ],
+  [
+   "appartement",
+   "apartment",
+   ""
+  ],
+  [
+   "magasin",
+   "store",
+   ""
+  ],
+  [
+   "boulangerie",
+   "bakery",
+   ""
+  ],
+  [
+   "bus",
+   "bus",
+   ""
+  ],
+  [
+   "ville",
+   "city, town",
+   ""
+  ],
+  [
+   "université",
+   "university",
+   ""
+  ],
+  [
+   "stylo",
+   "pen",
+   ""
+  ],
+  [
+   "livre",
+   "book",
+   ""
+  ],
+  [
+   "école",
+   "school",
+   ""
+  ],
+  [
+   "banque",
+   "bank",
+   ""
+  ],
+  [
+   "parc",
+   "park",
+   ""
+  ],
+  [
+   "quartier",
+   "neighborhood",
+   ""
+  ],
+  [
+   "rue",
+   "street",
+   ""
+  ],
+  [
+   "restaurant",
+   "restaurant, restaurant's",
+   ""
+  ],
+  [
+   "bureau",
+   "office",
+   ""
+  ],
+  [
+   "chaise",
+   "chair",
+   ""
+  ],
+  [
+   "plante",
+   "plant",
+   ""
+  ],
+  [
+   "cuisine",
+   "kitchen",
+   ""
+  ],
+  [
+   "table",
+   "table",
+   ""
+  ],
+  [
+   "salon",
+   "living room",
+   ""
+  ],
+  [
+   "canapé",
+   "couch",
+   ""
+  ],
+  [
+   "jardin",
+   "yard",
+   ""
+  ],
+  [
+   "maison",
+   "house",
+   ""
+  ],
+  [
+   "voiture",
+   "car",
+   ""
+  ],
+  [
+   "taxi",
+   "taxi, taxi's",
+   ""
+  ],
+  [
+   "portefeuille",
+   "wallet",
+   ""
+  ],
+  [
+   "valise",
+   "suitcase",
+   ""
+  ],
+  [
+   "chargeur",
+   "charger",
+   ""
+  ],
+  [
+   "clé",
+   "key",
+   ""
+  ],
+  [
+   "poche",
+   "pocket",
+   ""
+  ],
+  [
+   "portable",
+   "cell phone",
+   ""
+  ],
+  [
+   "sac",
+   "bag",
+   ""
+  ]
+ ],
+ "words": [
+  [
+   "au téléphone",
+   "on the phone",
+   ""
+  ],
+  [
+   "il est",
+   "he's, it's",
+   ""
+  ],
+  [
+   "presque",
+   "almost",
+   ""
+  ],
+  [
+   "tout de suite",
+   "right now",
+   ""
+  ],
+  [
+   "ça marche",
+   "that works",
+   ""
+  ],
+  [
+   "ou pas",
+   "or not",
+   ""
+  ],
+  [
+   "vers",
+   "around",
+   ""
+  ],
+  [
+   "alors",
+   "so",
+   ""
+  ],
+  [
+   "allô",
+   "hello",
+   ""
+  ],
+  [
+   "sous",
+   "under",
+   ""
+  ],
+  [
+   "quelques",
+   "some",
+   ""
+  ],
+  [
+   "sûrement",
+   "surely",
+   ""
+  ],
+  [
+   "chaque",
+   "every",
+   ""
+  ],
+  [
+   "avant",
+   "before",
+   ""
+  ],
+  [
+   "ok",
+   "OK",
+   ""
+  ],
+  [
+   "parce qu'",
+   "because",
+   ""
+  ],
+  [
+   "tout le temps",
+   "all the time",
+   ""
+  ],
+  [
+   "d'habitude",
+   "usually",
+   ""
+  ],
+  [
+   "du yoga",
+   "yoga",
+   ""
+  ],
+  [
+   "du sport",
+   "some sports",
+   ""
+  ],
+  [
+   "à pied",
+   "on foot",
+   ""
+  ],
+  [
+   "après",
+   "after",
+   ""
+  ],
+  [
+   "par",
+   "through, with, out",
+   ""
+  ],
+  [
+   "encore",
+   "yet, even, again",
+   ""
+  ],
+  [
+   "de l'",
+   "of the, about, (no translation)",
+   ""
+  ],
+  [
+   "de la",
+   "of the, for the, 's",
+   ""
+  ],
+  [
+   "avec plaisir",
+   "with pleasure",
+   ""
+  ],
+  [
+   "seulement",
+   "only",
+   ""
+  ],
+  [
+   "même",
+   "even, same",
+   ""
+  ],
+  [
+   "toutes",
+   "all, entire, all of",
+   ""
+  ],
+  [
+   "beaucoup de",
+   "a lot of, much, many",
+   ""
+  ],
+  [
+   "depuis",
+   "since, ever since, for",
+   ""
+  ],
+  [
+   "tous",
+   "all",
+   ""
+  ],
+  [
+   "en vacances",
+   "on vacation, On vacation",
+   ""
+  ],
+  [
+   "eux",
+   "themselves, them, they",
+   ""
+  ],
+  [
+   "pourquoi pas",
+   "why not",
+   ""
+  ],
+  [
+   "lui",
+   "it, to her, to him",
+   ""
+  ],
+  [
+   "du temps",
+   "some time",
+   ""
+  ],
+  [
+   "moi",
+   "me, myself, I",
+   ""
+  ],
+  [
+   "toi",
+   "you, yourself",
+   ""
+  ],
+  [
+   "en fait",
+   "actually",
+   ""
+  ],
+  [
+   "en promotion",
+   "on sale",
+   ""
+  ],
+  [
+   "ça",
+   "this, that, it'll",
+   ""
+  ],
+  [
+   "autres",
+   "other ones, others, other",
+   ""
+  ],
+  [
+   "bof",
+   "meh",
+   ""
+  ],
+  [
+   "besoin de",
+   "need",
+   ""
+  ],
+  [
+   "chut",
+   "shush, shh, shhh",
+   ""
+  ],
+  [
+   "tout le monde",
+   "everyone",
+   ""
+  ],
+  [
+   "oh là là",
+   "Oh dear",
+   ""
+  ],
+  [
+   "bientôt",
+   "soon",
+   ""
+  ],
+  [
+   "sans",
+   "without a, without, without an",
+   ""
+  ],
+  [
+   "dommage",
+   "shame",
+   ""
+  ],
+  [
+   "on",
+   "let's, we, they",
+   ""
+  ],
+  [
+   "tous les",
+   "every",
+   ""
+  ],
+  [
+   "et moi",
+   "and me",
+   ""
+  ],
+  [
+   "à la télé",
+   "on TV",
+   ""
+  ],
+  [
+   "tout",
+   "all",
+   ""
+  ],
+  [
+   "n'",
+   "do not, don't, didn't",
+   ""
+  ],
+  [
+   "à la maison",
+   "at home",
+   ""
+  ],
+  [
+   "ne",
+   "do not, won't, don't",
+   ""
+  ],
+  [
+   "plusieurs",
+   "several",
+   ""
+  ],
+  [
+   "comme",
+   "as, such, like",
+   ""
+  ],
+  [
+   "du",
+   "week's, city's, country's",
+   ""
+  ],
+  [
+   "quelqu'un",
+   "someone, somebody, anybody",
+   ""
+  ],
+  [
+   "au",
+   "for the, in the, at the",
+   ""
+  ],
+  [
+   "beaucoup",
+   "a lot",
+   ""
+  ],
+  [
+   "autre",
+   "other, another, changed",
+   ""
+  ],
+  [
+   "enfin",
+   "finally",
+   ""
+  ],
+  [
+   "sommes perdus",
+   "got lost",
+   ""
+  ],
+  [
+   "je ne sais pas",
+   "know",
+   ""
+  ],
+  [
+   "à l'hôtel",
+   "at the hotel",
+   ""
+  ],
+  [
+   "bonne soirée",
+   "good evening",
+   ""
+  ],
+  [
+   "vraiment",
+   "really",
+   ""
+  ],
+  [
+   "merci pour",
+   "thank you for",
+   ""
+  ],
+  [
+   "juste",
+   "just",
+   ""
+  ],
+  [
+   "peut-être",
+   "maybe",
+   ""
+  ],
+  [
+   "miam",
+   "yum",
+   ""
+  ],
+  [
+   "bon appétit",
+   "enjoy your meal",
+   ""
+  ],
+  [
+   "de rien",
+   "you're welcome",
+   ""
+  ],
+  [
+   "mince",
+   "darn",
+   ""
+  ],
+  [
+   "les",
+   "your, the, they",
+   ""
+  ],
+  [
+   "s'il te plaît",
+   "please",
+   ""
+  ],
+  [
+   "elles",
+   "hers, they, them",
+   ""
+  ],
+  [
+   "ils",
+   "they",
+   ""
+  ],
+  [
+   "en",
+   "at, of, made out of",
+   ""
+  ],
+  [
+   "bonne journée",
+   "have a good day",
+   ""
+  ],
+  [
+   "en espèces",
+   "in cash",
+   ""
+  ],
+  [
+   "des",
+   "city's, france's, any",
+   ""
+  ],
+  [
+   "parfois",
+   "sometimes",
+   ""
+  ],
+  [
+   "ensemble",
+   "together",
+   ""
+  ],
+  [
+   "nous",
+   "we, ourselves, to us",
+   ""
+  ],
+  [
+   "pendant",
+   "while, for, throughout",
+   ""
+  ],
+  [
+   "en général",
+   "in general",
+   ""
+  ],
+  [
+   "bon voyage",
+   "have a good trip",
+   ""
+  ],
+  [
+   "merci beaucoup",
+   "thank you very much",
+   ""
+  ],
+  [
+   "par carte",
+   "by card",
+   ""
+  ],
+  [
+   "bonsoir",
+   "good evening",
+   ""
+  ],
+  [
+   "vous",
+   "please, you, yourself",
+   ""
+  ],
+  [
+   "déjà",
+   "already",
+   ""
+  ],
+  [
+   "trop",
+   "too",
+   ""
+  ],
+  [
+   "sur",
+   "off, at, on",
+   ""
+  ],
+  [
+   "l'",
+   "with, her, the",
+   ""
+  ],
+  [
+   "joyeux anniversaire",
+   "happy birthday",
+   ""
+  ],
+  [
+   "d'",
+   "any, with, for",
+   ""
+  ],
+  [
+   "chez",
+   "to X's place, friend's, to X's house",
+   ""
+  ],
+  [
+   "j'",
+   "I",
+   ""
+  ],
+  [
+   "ouf",
+   "phew",
+   ""
+  ],
+  [
+   "la",
+   "bob's, your, her",
+   ""
+  ],
+  [
+   "le",
+   "your, her, the",
+   ""
+  ],
+  [
+   "voilà",
+   "there's",
+   ""
+  ],
+  [
+   "c'est",
+   "she is, this is, that is",
+   ""
+  ],
+  [
+   "aussi",
+   "too",
+   ""
+  ],
+  [
+   "toi aussi",
+   "you too",
+   ""
+  ],
+  [
+   "ça va bien",
+   "Are you doing well?, I am doing wel",
+   ""
+  ],
+  [
+   "bienvenue",
+   "welcome",
+   ""
+  ],
+  [
+   "pardon",
+   "sorry",
+   ""
+  ],
+  [
+   "salut",
+   "hi",
+   ""
+  ],
+  [
+   "pour",
+   "for",
+   ""
+  ],
+  [
+   "il y a",
+   "there is",
+   ""
+  ],
+  [
+   "parce qu'elle",
+   "because she, since she, as she",
+   ""
+  ],
+  [
+   "parce qu'il",
+   "because he, because it, since he",
+   ""
+  ],
+  [
+   "parce que",
+   "because",
+   ""
+  ],
+  [
+   "vite",
+   "quick",
+   ""
+  ],
+  [
+   "on y va",
+   "let's go",
+   ""
+  ],
+  [
+   "un peu",
+   "a little",
+   ""
+  ],
+  [
+   "tu",
+   "you",
+   ""
+  ],
+  [
+   "attention",
+   "careful, attention, be careful",
+   ""
+  ],
+  [
+   "ah",
+   "ah, oh, ha",
+   ""
+  ],
+  [
+   "excuse-moi",
+   "Excuse me",
+   ""
+  ],
+  [
+   "dans",
+   "in",
+   ""
+  ],
+  [
+   "avec moi",
+   "with me",
+   ""
+  ],
+  [
+   "tu parles",
+   "Yeah, right",
+   ""
+  ],
+  [
+   "avec",
+   "with",
+   ""
+  ],
+  [
+   "d'accord",
+   "okay",
+   ""
+  ],
+  [
+   "excusez-moi",
+   "sorry",
+   ""
+  ],
+  [
+   "pas du tout",
+   "not at all",
+   ""
+  ],
+  [
+   "mais",
+   "but",
+   ""
+  ],
+  [
+   "toujours",
+   "always",
+   ""
+  ],
+  [
+   "très",
+   "very",
+   ""
+  ],
+  [
+   "elle",
+   "she",
+   ""
+  ],
+  [
+   "bien sûr",
+   "of course",
+   ""
+  ],
+  [
+   "il",
+   "he",
+   ""
+  ],
+  [
+   "à",
+   "group's, country's, with",
+   ""
+  ],
+  [
+   "de",
+   "president's, country's, book's",
+   ""
+  ],
+  [
+   "une",
+   "an, a, one",
+   ""
+  ],
+  [
+   "oh",
+   "oh, aw, ooh",
+   ""
+  ],
+  [
+   "moi aussi",
+   "me too",
+   ""
+  ],
+  [
+   "je",
+   "I",
+   ""
+  ],
+  [
+   "et toi",
+   "and you",
+   ""
+  ],
+  [
+   "bien",
+   "good",
+   ""
+  ],
+  [
+   "enchanté",
+   "nice to meet you",
+   ""
+  ],
+  [
+   "au revoir",
+   "goodbye",
+   ""
+  ],
+  [
+   "ou",
+   "or",
+   ""
+  ],
+  [
+   "non",
+   "no",
+   ""
+  ],
+  [
+   "merci",
+   "thank you",
+   ""
+  ],
+  [
+   "et",
+   "and",
+   ""
+  ],
+  [
+   "oui",
+   "yes",
+   ""
+  ],
+  [
+   "s'il vous plaît",
+   "please",
+   ""
+  ],
+  [
+   "bonjour",
+   "hello",
+   ""
+  ],
+  [
+   "un",
+   "an, a, one",
+   ""
+  ],
+  [
+   "personne",
+   "nobody, anyone, person",
+   ""
+  ],
+  [
+   "désolé",
+   "sorry",
+   ""
+  ]
+ ],
+ "numbers": [
+  [
+   "deux",
+   "two",
+   ""
+  ],
+  [
+   "trois",
+   "three",
+   ""
+  ],
+  [
+   "quatre",
+   "four",
+   ""
+  ],
+  [
+   "cinq",
+   "five",
+   ""
+  ],
+  [
+   "six",
+   "six",
+   ""
+  ],
+  [
+   "sept",
+   "seven",
+   ""
+  ],
+  [
+   "huit",
+   "eight",
+   ""
+  ],
+  [
+   "neuf",
+   "nine",
+   ""
+  ],
+  [
+   "dix",
+   "ten",
+   ""
+  ],
+  [
+   "onze",
+   "eleven",
+   ""
+  ],
+  [
+   "douze",
+   "twelve",
+   ""
+  ],
+  [
+   "vingt",
+   "twenty",
+   ""
+  ],
+  [
+   "vingt-cinq",
+   "twenty-five",
+   ""
+  ],
+  [
+   "centime",
+   "pennies, cent, centimes",
+   ""
+  ],
+  [
+   "une fois",
+   "once",
+   ""
+  ]
+ ],
+ "days": [
+  [
+   "lundi",
+   "Monday, on Monday",
+   ""
+  ],
+  [
+   "mardi",
+   "Tuesday, mardi",
+   ""
+  ],
+  [
+   "mercredi",
+   "Wednesday, on Wednesday",
+   ""
+  ],
+  [
+   "jeudi",
+   "Thursday, on Thursday",
+   ""
+  ],
+  [
+   "vendredi",
+   "Friday, on Friday, friday's",
+   ""
+  ],
+  [
+   "samedi",
+   "on Saturday, Saturday, saturday's",
+   ""
+  ],
+  [
+   "dimanche",
+   "on Sunday, Sunday, sunday's",
+   ""
+  ],
+  [
+   "jour",
+   "day",
+   ""
+  ],
+  [
+   "semaine",
+   "week",
+   ""
+  ],
+  [
+   "week-end",
+   "weekend",
+   ""
+  ]
+ ],
+ "food": [
+  [
+   "fromage",
+   "cheese",
+   ""
+  ],
+  [
+   "vin",
+   "wine, vin",
+   ""
+  ],
+  [
+   "sushi",
+   "sushi",
+   ""
+  ],
+  [
+   "céréales",
+   "cereal",
+   ""
+  ],
+  [
+   "œuf",
+   "egg",
+   ""
+  ],
+  [
+   "jus",
+   "juice",
+   ""
+  ],
+  [
+   "pomme",
+   "apple",
+   ""
+  ],
+  [
+   "confiture",
+   "jam",
+   ""
+  ],
+  [
+   "pain",
+   "bread",
+   ""
+  ],
+  [
+   "beurre",
+   "butter",
+   ""
+  ],
+  [
+   "miel",
+   "honey",
+   ""
+  ],
+  [
+   "jus d'orange",
+   "orange juice",
+   ""
+  ],
+  [
+   "lait",
+   "milk",
+   ""
+  ],
+  [
+   "bonbon",
+   "piece of candy, candy, candy's",
+   ""
+  ],
+  [
+   "pétillant",
+   "fizzy, sparkling, dancing",
+   ""
+  ],
+  [
+   "bière",
+   "beer",
+   ""
+  ],
+  [
+   "dîner",
+   "dinner, to have dinner, dinner's",
+   ""
+  ],
+  [
+   "légume",
+   "vegetable",
+   ""
+  ],
+  [
+   "petit déjeuner",
+   "breakfast",
+   ""
+  ],
+  [
+   "glace",
+   "ice cream",
+   ""
+  ],
+  [
+   "eau",
+   "water, water's, stream's",
+   ""
+  ],
+  [
+   "limonade",
+   "sparkling lemonade",
+   ""
+  ],
+  [
+   "dessert",
+   "dessert",
+   ""
+  ],
+  [
+   "farine",
+   "flour",
+   ""
+  ],
+  [
+   "sucre",
+   "sugar",
+   ""
+  ],
+  [
+   "au chocolat",
+   "chocolate",
+   ""
+  ],
+  [
+   "brioche",
+   "brioche",
+   ""
+  ],
+  [
+   "crêpe",
+   "crepe, pancake",
+   ""
+  ],
+  [
+   "au café",
+   "at the café",
+   ""
+  ],
+  [
+   "macaron",
+   "macaron",
+   ""
+  ],
+  [
+   "baguette",
+   "wand, baguette, rods",
+   ""
+  ],
+  [
+   "pizza",
+   "pizza, pizza's",
+   ""
+  ],
+  [
+   "salade",
+   "salad, salad's",
+   ""
+  ],
+  [
+   "repas",
+   "meal",
+   ""
+  ],
+  [
+   "déjeuner",
+   "to have lunch",
+   ""
+  ],
+  [
+   "gâteau",
+   "cake",
+   ""
+  ],
+  [
+   "sandwich",
+   "sandwich",
+   ""
+  ],
+  [
+   "éclair",
+   "eclair, éclairs",
+   ""
+  ],
+  [
+   "croissant",
+   "croissant, crescent roll",
+   ""
+  ],
+  [
+   "café",
+   "coffee",
+   ""
+  ],
+  [
+   "thé",
+   "tea",
+   ""
+  ],
+  [
+   "faim",
+   "hungry",
+   ""
+  ],
+  [
+   "soif",
+   "thirsty",
+   ""
+  ]
+ ],
+ "clothes": [
+  [
+   "lunettes de soleil",
+   "sunglasses",
+   ""
+  ],
+  [
+   "botte",
+   "boot",
+   ""
+  ],
+  [
+   "maillot de bain",
+   "swimsuit, bathing suit",
+   ""
+  ],
+  [
+   "écharpe",
+   "scarf",
+   ""
+  ],
+  [
+   "chaussette",
+   "sock",
+   ""
+  ],
+  [
+   "pantalons",
+   "pants",
+   ""
+  ],
+  [
+   "lunettes",
+   "glasses",
+   ""
+  ],
+  [
+   "vêtement",
+   "garment, item of clothing",
+   ""
+  ],
+  [
+   "jupe",
+   "skirt",
+   ""
+  ],
+  [
+   "chaussure",
+   "shoe",
+   ""
+  ],
+  [
+   "veste",
+   "jacket",
+   ""
+  ],
+  [
+   "t-shirt",
+   "T-shirt",
+   ""
+  ],
+  [
+   "pantalon",
+   "pants",
+   ""
+  ],
+  [
+   "ceinture",
+   "belt",
+   ""
+  ],
+  [
+   "cravate",
+   "tie",
+   ""
+  ],
+  [
+   "pull",
+   "sweater",
+   ""
+  ],
+  [
+   "robe",
+   "dress",
+   ""
+  ],
+  [
+   "chemise",
+   "shirt",
+   ""
+  ],
+  [
+   "chapeau",
+   "hat",
+   ""
+  ],
+  [
+   "manteau",
+   "coat",
+   ""
+  ]
+ ],
+ "colors": [
+  [
+   "blanche",
+   "blank, white, sleepless",
+   ""
+  ],
+  [
+   "blanc",
+   "blank, white, blanc",
+   ""
+  ],
+  [
+   "gris",
+   "gray",
+   ""
+  ],
+  [
+   "noir",
+   "black",
+   ""
+  ],
+  [
+   "bleu",
+   "blue, bruise",
+   ""
+  ],
+  [
+   "vert",
+   "green",
+   ""
+  ]
+ ],
+ "adjectives": [
+  [
+   "urgent",
+   "urgent, immediate",
+   ""
+  ],
+  [
+   "libre",
+   "free",
+   ""
+  ],
+  [
+   "absent",
+   "away, absent, absentees",
+   ""
+  ],
+  [
+   "nouvel",
+   "new",
+   ""
+  ],
+  [
+   "jeune",
+   "young, junior's",
+   ""
+  ],
+  [
+   "préféré",
+   "favorite",
+   ""
+  ],
+  [
+   "détendu",
+   "relaxed",
+   ""
+  ],
+  [
+   "brouillé",
+   "crossed",
+   ""
+  ],
+  [
+   "différent",
+   "different, diverse",
+   ""
+  ],
+  [
+   "gentille",
+   "kind",
+   ""
+  ],
+  [
+   "mauvais",
+   "bad, wrong",
+   ""
+  ],
+  [
+   "gentil",
+   "kind",
+   ""
+  ],
+  [
+   "prochain",
+   "next, upcoming",
+   ""
+  ],
+  [
+   "vrai",
+   "true, real",
+   ""
+  ],
+  [
+   "triste",
+   "sad, sadder",
+   ""
+  ],
+  [
+   "blond",
+   "blond",
+   ""
+  ],
+  [
+   "célèbre",
+   "famous",
+   ""
+  ],
+  [
+   "gratuit",
+   "free",
+   ""
+  ],
+  [
+   "bizarre",
+   "weird, strange, weirder",
+   ""
+  ],
+  [
+   "vieille",
+   "old",
+   ""
+  ],
+  [
+   "moche",
+   "ugly",
+   ""
+  ],
+  [
+   "longue",
+   "long, stretch",
+   ""
+  ],
+  [
+   "long",
+   "long",
+   ""
+  ],
+  [
+   "vieux",
+   "old",
+   ""
+  ],
+  [
+   "court",
+   "run, jogs, is running",
+   ""
+  ],
+  [
+   "sommeil",
+   "sleepy",
+   ""
+  ],
+  [
+   "occupé",
+   "in use, busy, busier",
+   ""
+  ],
+  [
+   "sportif",
+   "athletic, sporting",
+   ""
+  ],
+  [
+   "sportive",
+   "athletic, sports",
+   ""
+  ],
+  [
+   "nulle",
+   "bad",
+   ""
+  ],
+  [
+   "nul",
+   "bad, lousy",
+   ""
+  ],
+  [
+   "chère",
+   "expensive, dear",
+   ""
+  ],
+  [
+   "cher",
+   "expensive, expensively",
+   ""
+  ],
+  [
+   "populaire",
+   "popular, people's",
+   ""
+  ],
+  [
+   "sympa",
+   "nice",
+   ""
+  ],
+  [
+   "difficile",
+   "difficult, challenging, hard",
+   ""
+  ],
+  [
+   "génial",
+   "great, fantastic, great—it's",
+   ""
+  ],
+  [
+   "perdu",
+   "wasted, lost, perdu",
+   ""
+  ],
+  [
+   "belle",
+   "law's, good-looking, beautiful",
+   ""
+  ],
+  [
+   "surprise",
+   "surprise, surprised",
+   ""
+  ],
+  [
+   "nouvelle",
+   "new, piece of news, news",
+   ""
+  ],
+  [
+   "beau",
+   "law's, good-looking, handsome",
+   ""
+  ],
+  [
+   "nouveau",
+   "new",
+   ""
+  ],
+  [
+   "excellent",
+   "excellent, great—it's",
+   ""
+  ],
+  [
+   "chaud",
+   "hot, warm, scorching",
+   ""
+  ],
+  [
+   "invité",
+   "invite, invited, guest",
+   ""
+  ],
+  [
+   "fragile",
+   "fragile",
+   ""
+  ],
+  [
+   "sale",
+   "dirty",
+   ""
+  ],
+  [
+   "important",
+   "important",
+   ""
+  ],
+  [
+   "végétarien",
+   "vegetarian",
+   ""
+  ],
+  [
+   "bon",
+   "well, right, tasty",
+   ""
+  ],
+  [
+   "seul",
+   "alone",
+   ""
+  ],
+  [
+   "fort",
+   "strong, stronger, hardest",
+   ""
+  ],
+  [
+   "cassé",
+   "broken",
+   ""
+  ],
+  [
+   "fatigué",
+   "tired",
+   ""
+  ],
+  [
+   "pressé",
+   "in a hurry",
+   ""
+  ],
+  [
+   "fermé",
+   "closed",
+   ""
+  ],
+  [
+   "ouvert",
+   "open",
+   ""
+  ],
+  [
+   "calme",
+   "calm",
+   ""
+  ],
+  [
+   "propre",
+   "clean",
+   ""
+  ],
+  [
+   "cool",
+   "cool",
+   ""
+  ],
+  [
+   "joli",
+   "pretty",
+   ""
+  ],
+  [
+   "petit",
+   "small",
+   ""
+  ],
+  [
+   "grand",
+   "big",
+   ""
+  ],
+  [
+   "content",
+   "happy, pleased, glad",
+   ""
+  ],
+  [
+   "prêt",
+   "ready",
+   ""
+  ],
+  [
+   "rapide",
+   "fast, quickest",
+   ""
+  ],
+  [
+   "lourd",
+   "heavy, softer",
+   ""
+  ],
+  [
+   "intelligent",
+   "intelligent, smart",
+   ""
+  ],
+  [
+   "super",
+   "great",
+   ""
+  ],
+  [
+   "intéressant",
+   "interesting",
+   ""
+  ],
+  [
+   "méchant",
+   "mean",
+   ""
+  ],
+  [
+   "amusant",
+   "funny",
+   ""
+  ],
+  [
+   "parfait",
+   "perfect",
+   ""
+  ],
+  [
+   "canadien",
+   "Canadian, canada's",
+   ""
+  ],
+  [
+   "européen",
+   "European",
+   ""
+  ],
+  [
+   "brésilien",
+   "Brazilian",
+   ""
+  ],
+  [
+   "arabe",
+   "Arabic",
+   ""
+  ],
+  [
+   "italien",
+   "Italian",
+   ""
+  ],
+  [
+   "chinois",
+   "Chinese",
+   ""
+  ],
+  [
+   "marocain",
+   "Moroccan",
+   ""
+  ],
+  [
+   "portugais",
+   "Portuguese",
+   ""
+  ],
+  [
+   "japonais",
+   "Japanese",
+   ""
+  ],
+  [
+   "espagnol",
+   "Spanish",
+   ""
+  ],
+  [
+   "français",
+   "French",
+   ""
+  ],
+  [
+   "anglais",
+   "English",
+   ""
+  ],
+  [
+   "allemand",
+   "German",
+   ""
+  ],
+  [
+   "américain",
+   "American",
+   ""
+  ],
+  [
+   "mexicain",
+   "Mexican",
+   ""
+  ]
+ ],
+ "questions": [
+  [
+   "il est quelle heure",
+   "what time is it",
+   ""
+  ],
+  [
+   "quoi de neuf",
+   "what's up",
+   ""
+  ],
+  [
+   "combien de",
+   "how many",
+   ""
+  ],
+  [
+   "quelle",
+   "which",
+   ""
+  ],
+  [
+   "quel",
+   "what",
+   ""
+  ],
+  [
+   "combien",
+   "how much",
+   ""
+  ],
+  [
+   "à quelle heure",
+   "what time",
+   ""
+  ],
+  [
+   "d'où",
+   "from where",
+   ""
+  ],
+  [
+   "avec qui",
+   "with whom",
+   ""
+  ],
+  [
+   "quand",
+   "when",
+   ""
+  ],
+  [
+   "quoi",
+   "what",
+   ""
+  ],
+  [
+   "combien ça coûte",
+   "how much does it cost, how much is it, what does it cost",
+   ""
+  ],
+  [
+   "qui",
+   "who",
+   ""
+  ],
+  [
+   "pourquoi",
+   "why",
+   ""
+  ],
+  [
+   "comment",
+   "how, how can you, what",
+   ""
+  ],
+  [
+   "comment tu t'appelles",
+   "what is your name, what's your name, how do you call yourself",
+   ""
+  ],
+  [
+   "où",
+   "where",
+   ""
+  ],
+  [
+   "tu viens d'où",
+   "where are you from, where do you come from, where do you come",
+   ""
+  ]
+ ],
+ "time": [
+  [
+   "et demie",
+   "and a half",
+   ""
+  ],
+  [
+   "seconde",
+   "tenth grade, second, ii",
+   ""
+  ],
+  [
+   "et quart",
+   "and a quarter",
+   ""
+  ],
+  [
+   "du soir",
+   "in the evening",
+   ""
+  ],
+  [
+   "du matin",
+   "in the morning",
+   ""
+  ],
+  [
+   "tôt",
+   "early",
+   ""
+  ],
+  [
+   "de l'après-midi",
+   "in the afternoon",
+   ""
+  ],
+  [
+   "nuit",
+   "night",
+   ""
+  ],
+  [
+   "fois",
+   "time",
+   ""
+  ],
+  [
+   "le matin",
+   "in the morning",
+   ""
+  ],
+  [
+   "an",
+   "year, year's",
+   ""
+  ],
+  [
+   "minuit",
+   "midnight",
+   ""
+  ],
+  [
+   "midi",
+   "noon",
+   ""
+  ],
+  [
+   "tard",
+   "late",
+   ""
+  ],
+  [
+   "après-midi",
+   "afternoon",
+   ""
+  ],
+  [
+   "matin",
+   "morning",
+   ""
+  ],
+  [
+   "soir",
+   "night, evening, evenings",
+   ""
+  ],
+  [
+   "demain",
+   "tomorrow",
+   ""
+  ],
+  [
+   "bonne nuit",
+   "good night",
+   ""
+  ],
+  [
+   "ce soir",
+   "tonight",
+   ""
+  ],
+  [
+   "à plus tard",
+   "see you later",
+   ""
+  ],
+  [
+   "heure",
+   "time, o'clock, hour",
+   ""
+  ],
+  [
+   "minute",
+   "minute",
+   ""
+  ],
+  [
+   "à l'heure",
+   "on time",
+   ""
+  ],
+  [
+   "à demain",
+   "see you tomorrow",
+   ""
+  ],
+  [
+   "aujourd'hui",
+   "today, now's",
+   ""
+  ],
+  [
+   "tous les jours",
+   "every day",
+   ""
+  ],
+  [
+   "en retard",
+   "late",
+   ""
+  ],
+  [
+   "maintenant",
+   "now",
+   ""
+  ],
+  [
+   "à bientôt",
+   "see you soon",
+   ""
+  ]
+ ],
+ "seasons": [
+  [
+   "au printemps",
+   "in spring",
+   ""
+  ],
+  [
+   "automne",
+   "fall, autumn",
+   ""
+  ],
+  [
+   "saison",
+   "season",
+   ""
+  ],
+  [
+   "hiver",
+   "winter, winter's",
+   ""
+  ],
+  [
+   "printemps",
+   "spring",
+   ""
+  ],
+  [
+   "été",
+   "been, summer, summertime",
+   ""
+  ]
+ ],
+ "family": [
+  [
+   "chérie",
+   "darling, sweetheart",
+   ""
+  ],
+  [
+   "chéri",
+   "sweetheart, darling, love",
+   ""
+  ],
+  [
+   "homme",
+   "man, men's",
+   ""
+  ],
+  [
+   "famille",
+   "family, famille, family's",
+   ""
+  ],
+  [
+   "parent",
+   "parent, parry, fend off",
+   ""
+  ],
+  [
+   "papa",
+   "dad",
+   ""
+  ],
+  [
+   "maman",
+   "Mom",
+   ""
+  ],
+  [
+   "enfant",
+   "kid, child, junior's",
+   ""
+  ],
+  [
+   "cousine",
+   "cousin's, cousin, cousin's",
+   ""
+  ],
+  [
+   "cousin",
+   "cousin's, cousin, cousin's",
+   ""
+  ],
+  [
+   "amie",
+   "friend, friend's, girlfriend's",
+   ""
+  ],
+  [
+   "grand-mère",
+   "grandma's, grandmother, grandmother's",
+   ""
+  ],
+  [
+   "grand-père",
+   "grandfather, grandpa",
+   ""
+  ],
+  [
+   "ami",
+   "friend",
+   ""
+  ],
+  [
+   "copine",
+   "girlfriend, friend, friend's",
+   ""
+  ],
+  [
+   "copain",
+   "boyfriend's, friend, boyfriend",
+   ""
+  ],
+  [
+   "mari",
+   "husband",
+   ""
+  ],
+  [
+   "femme",
+   "woman, f., wife",
+   ""
+  ],
+  [
+   "père",
+   "father",
+   ""
+  ],
+  [
+   "mère",
+   "mother",
+   ""
+  ],
+  [
+   "mon frère",
+   "my brother, My brother",
+   ""
+  ],
+  [
+   "mon fils",
+   "mon fils",
+   ""
+  ],
+  [
+   "ma tante",
+   "my aunt's, my aunt",
+   ""
+  ],
+  [
+   "ma nièce",
+   "my niece",
+   ""
+  ],
+  [
+   "ma sœur",
+   "sister",
+   ""
+  ],
+  [
+   "neveu",
+   "nephew",
+   ""
+  ],
+  [
+   "nièce",
+   "niece",
+   ""
+  ],
+  [
+   "oncle",
+   "uncle",
+   ""
+  ],
+  [
+   "tante",
+   "aunt",
+   ""
+  ],
+  [
+   "fille",
+   "daughter",
+   ""
+  ],
+  [
+   "sœur",
+   "sister",
+   ""
+  ],
+  [
+   "fils",
+   "son",
+   ""
+  ],
+  [
+   "frère",
+   "brother",
+   ""
+  ],
+  [
+   "monsieur",
+   "sir",
+   ""
+  ],
+  [
+   "madame",
+   "ma'am, Mrs., Madam",
+   ""
+  ]
+ ],
+ "weather": [
+  [
+   "parapluie",
+   "umbrella",
+   ""
+  ],
+  [
+   "pluie",
+   "rain",
+   ""
+  ],
+  [
+   "neiger",
+   "(to) snow, snow",
+   ""
+  ],
+  [
+   "nuage",
+   "cloud",
+   ""
+  ],
+  [
+   "vent",
+   "wind",
+   ""
+  ],
+  [
+   "mouillé",
+   "wet",
+   ""
+  ],
+  [
+   "ciel",
+   "sky",
+   ""
+  ],
+  [
+   "temps",
+   "weather, time, times",
+   ""
+  ],
+  [
+   "dehors",
+   "outside",
+   ""
+  ],
+  [
+   "il pleut",
+   "is raining",
+   ""
+  ],
+  [
+   "froid",
+   "cold",
+   ""
+  ]
+ ],
+ "months": [
+  [
+   "mois",
+   "month",
+   ""
+  ]
+ ],
+ "directions": [
+  [
+   "à côté de",
+   "next to, beside",
+   ""
+  ],
+  [
+   "en ville",
+   "in the city",
+   ""
+  ],
+  [
+   "à la campagne",
+   "countryside",
+   ""
+  ],
+  [
+   "à droite de",
+   "to the right of",
+   ""
+  ],
+  [
+   "à gauche de",
+   "to the left of, on the left of, left of",
+   ""
+  ],
+  [
+   "loin de",
+   "far from",
+   ""
+  ],
+  [
+   "près de",
+   "near, next to",
+   ""
+  ],
+  [
+   "devant",
+   "in front of",
+   ""
+  ],
+  [
+   "loin",
+   "far away",
+   ""
+  ],
+  [
+   "près d'ici",
+   "near here",
+   ""
+  ],
+  [
+   "là-bas",
+   "over there",
+   ""
+  ],
+  [
+   "ici",
+   "here",
+   ""
+  ]
+ ],
+ "jobs": [
+  [
+   "banquier",
+   "banker, banker's",
+   ""
+  ],
+  [
+   "banquière",
+   "banking executive, female banker, banker",
+   ""
+  ],
+  [
+   "assistante",
+   "assistant",
+   ""
+  ],
+  [
+   "assistant",
+   "assistant, attendant's",
+   ""
+  ],
+  [
+   "employée",
+   "hired, employed, used",
+   ""
+  ],
+  [
+   "employé",
+   "hired, employee, employee's",
+   ""
+  ],
+  [
+   "client",
+   "client, customer, customer's",
+   ""
+  ],
+  [
+   "artiste",
+   "performer, artist, actor's",
+   ""
+  ],
+  [
+   "musicien",
+   "musician, musician's",
+   ""
+  ],
+  [
+   "musicienne",
+   "musician, musician's",
+   ""
+  ],
+  [
+   "serveur",
+   "server, waiter, waiter's",
+   ""
+  ],
+  [
+   "serveuse",
+   "waitress, server, waiter's",
+   ""
+  ],
+  [
+   "actrice",
+   "actress",
+   ""
+  ],
+  [
+   "chanteuse",
+   "singer, singer's",
+   ""
+  ],
+  [
+   "chanteur",
+   "singer, singer's",
+   ""
+  ],
+  [
+   "acteur",
+   "actor, actor's",
+   ""
+  ],
+  [
+   "auteur",
+   "author, writer's",
+   ""
+  ],
+  [
+   "pilote",
+   "pilot",
+   ""
+  ],
+  [
+   "steward",
+   "steward, flight attendant, attendant's",
+   ""
+  ],
+  [
+   "hôtesse",
+   "hostess, attendant, host",
+   ""
+  ],
+  [
+   "joueur",
+   "player",
+   ""
+  ],
+  [
+   "joueuse",
+   "player",
+   ""
+  ],
+  [
+   "prof",
+   "instructor, teacher, professor",
+   ""
+  ],
+  [
+   "ingénieure",
+   "engineer",
+   ""
+  ],
+  [
+   "ingénieur",
+   "engineer, engineering",
+   ""
+  ],
+  [
+   "docteure",
+   "doctor",
+   ""
+  ],
+  [
+   "docteur",
+   "doctor, dr.",
+   ""
+  ],
+  [
+   "avocat",
+   "lawyer, avocado, avocado's",
+   ""
+  ],
+  [
+   "avocate",
+   "lawyer, attorney, solicitor",
+   ""
+  ],
+  [
+   "métier",
+   "occupation",
+   ""
+  ],
+  [
+   "cheffe",
+   "boss",
+   ""
+  ],
+  [
+   "chef",
+   "boss",
+   ""
+  ],
+  [
+   "collègue",
+   "colleague",
+   ""
+  ],
+  [
+   "vendeur",
+   "salesman",
+   ""
+  ],
+  [
+   "vendeuse",
+   "salesperson, sales associate, vendor's",
+   ""
+  ],
+  [
+   "chauffeur",
+   "driver",
+   ""
+  ],
+  [
+   "étudiante",
+   "student, a student, student's",
+   ""
+  ],
+  [
+   "professeure",
+   "teacher, professor",
+   ""
+  ],
+  [
+   "professeur",
+   "professor",
+   ""
+  ],
+  [
+   "étudiant",
+   "student, student's",
+   ""
+  ],
+  [
+   "voisine",
+   "neighbor, neighbor's",
+   ""
+  ],
+  [
+   "voisin",
+   "neighbor",
+   ""
+  ]
+ ],
+ "animals": [
+  [
+   "poisson",
+   "fish",
+   ""
+  ],
+  [
+   "animal de compagnie",
+   "pet",
+   ""
+  ],
+  [
+   "cheval",
+   "horse, horsey",
+   ""
+  ],
+  [
+   "animal",
+   "animal",
+   ""
+  ],
+  [
+   "chat",
+   "cat",
+   ""
+  ],
+  [
+   "chien",
+   "dog",
+   ""
+  ]
+ ],
+ "body": [
+  [
+   "langue",
+   "language, tongue",
+   ""
+  ]
+ ],
+ "countries": [
+  [
+   "alpes",
+   "Alps",
+   ""
+  ],
+  [
+   "angleterre",
+   "England",
+   ""
+  ],
+  [
+   "capitale",
+   "capital, capital's",
+   ""
+  ],
+  [
+   "pays",
+   "country's, countries, country",
+   ""
+  ]
+ ],
+ "prepositions": [],
+ "verbs": [
+  [
+   "être",
+   "to be",
+   "Present: je suis · tu es · il est · elle est · nous sommes · vous êtes · ils/elles sont"
+  ],
+  [
+   "avoir",
+   "to have",
+   "Present: j'ai · tu as · il a · elle a · nous avons · vous avez · ils/elles ont"
+  ],
+  [
+   "acheter",
+   "to buy",
+   "Present: j'achète · tu achètes · il achète · elle achète · nous achetons · vous achetez · ils/elles achètent"
+  ],
+  [
+   "adorer",
+   "to adore, love",
+   "Present: j'adore · tu adores · il adore · elle adore · nous adorons · vous adorez · ils/elles adorent"
+  ],
+  [
+   "aider",
+   "to help",
+   "Present: j'aide · tu aides · il aide · elle aide · nous aidons · vous aidez · ils/elles aident"
+  ],
+  [
+   "aimer",
+   "to like, love",
+   "Present: j'aime · tu aimes · il aime · elle aime · nous aimons · vous aimez · ils/elles aiment"
+  ],
+  [
+   "aller",
+   "to go",
+   "Present: je vais · tu vas · il va · elle va · nous allons · vous allez · ils/elles vont"
+  ],
+  [
+   "appeler",
+   "to call",
+   "Present: j'appelle · tu appelles · il appelle · elle appelle · nous appelons · vous appelez · ils/elles appellent"
+  ],
+  [
+   "apporter",
+   "to bring",
+   "Present: j'apporte · tu apportes · il apporte · elle apporte · nous apportons · vous apportez · ils/elles apportent"
+  ],
+  [
+   "apprendre",
+   "to learn",
+   "Present: j'apprends · tu apprends · il apprend · elle apprend · nous apprenons · vous apprenez · ils/elles apprennent"
+  ],
+  [
+   "arrêter",
+   "to stop",
+   "Present: j'arrête · tu arrêtes · il arrête · elle arrête · nous arrêtons · vous arrêtez · ils/elles arrêtent"
+  ],
+  [
+   "arriver",
+   "to arrive",
+   "Present: j'arrive · tu arrives · il arrive · elle arrive · nous arrivons · vous arrivez · ils/elles arrivent"
+  ],
+  [
+   "attendre",
+   "to wait",
+   "Present: j'attends · tu attends · il attend · elle attend · nous attendons · vous attendez · ils/elles attendent"
+  ],
+  [
+   "boire",
+   "to drink",
+   "Present: je bois · tu bois · il boit · elle boit · nous buvons · vous buvez · ils/elles boivent"
+  ],
+  [
+   "chanter",
+   "to sing",
+   "Present: je chante · tu chantes · il chante · elle chante · nous chantons · vous chantez · ils/elles chantent"
+  ],
+  [
+   "chercher",
+   "to look for",
+   "Present: je cherche · tu cherches · il cherche · elle cherche · nous cherchons · vous cherchez · ils/elles cherchent"
+  ],
+  [
+   "choisir",
+   "to choose",
+   "Present: je choisis · tu choisis · il choisit · elle choisit · nous choisissons · vous choisissez · ils/elles choisissent"
+  ],
+  [
+   "commander",
+   "to order",
+   "Present: je commande · tu commandes · il commande · elle commande · nous commandons · vous commandez · ils/elles commandent"
+  ],
+  [
+   "comprendre",
+   "to understand",
+   "Present: je comprends · tu comprends · il comprend · elle comprend · nous comprenons · vous comprenez · ils/elles comprennent"
+  ],
+  [
+   "connaître",
+   "to know",
+   "Present: je connais · tu connais · il connaît · elle connaît · nous connaissons · vous connaissez · ils/elles connaissent"
+  ],
+  [
+   "courir",
+   "to run",
+   "Present: je cours · tu cours · il court · elle court · nous courons · vous courez · ils/elles courent"
+  ],
+  [
+   "coûter",
+   "to cost",
+   "Present: je coûte · tu coûtes · il coûte · elle coûte · nous coûtons · vous coûtez · ils/elles coûtent"
+  ],
+  [
+   "cuisiner",
+   "to cook",
+   "Present: je cuisine · tu cuisines · il cuisine · elle cuisine · nous cuisinons · vous cuisinez · ils/elles cuisinent"
+  ],
+  [
+   "danser",
+   "to dance",
+   "Present: je danse · tu danses · il danse · elle danse · nous dansons · vous dansez · ils/elles dansent"
+  ],
+  [
+   "déjeuner",
+   "to have lunch",
+   "Present: je déjeune · tu déjeunes · il déjeune · elle déjeune · nous déjeunons · vous déjeunez · ils/elles déjeunent"
+  ],
+  [
+   "détester",
+   "to hate",
+   "Present: je déteste · tu détestes · il déteste · elle déteste · nous détestons · vous détestez · ils/elles détestent"
+  ],
+  [
+   "devoir",
+   "must, to have to",
+   "Present: je dois · tu dois · il doit · elle doit · nous devons · vous devez · ils/elles doivent"
+  ],
+  [
+   "dîner",
+   "to have dinner",
+   "Present: je dîne · tu dînes · il dîne · elle dîne · nous dînons · vous dînez · ils/elles dînent"
+  ],
+  [
+   "discuter",
+   "to discuss",
+   "Present: je discute · tu discutes · il discute · elle discute · nous discutons · vous discutez · ils/elles discutent"
+  ],
+  [
+   "dormir",
+   "to sleep",
+   "Present: je dors · tu dors · il dort · elle dort · nous dormons · vous dormez · ils/elles dorment"
+  ],
+  [
+   "durer",
+   "to last",
+   "Present: je dure · tu dures · il dure · elle dure · nous durons · vous durez · ils/elles durent"
+  ],
+  [
+   "écouter",
+   "to listen to",
+   "Present: j'écoute · tu écoutes · il écoute · elle écoute · nous écoutons · vous écoutez · ils/elles écoutent"
+  ],
+  [
+   "écrire",
+   "to write",
+   "Present: j'écris · tu écris · il écrit · elle écrit · nous écrivons · vous écrivez · ils/elles écrivent"
+  ],
+  [
+   "entrer",
+   "to enter",
+   "Present: j'entre · tu entres · il entre · elle entre · nous entrons · vous entrez · ils/elles entrent"
+  ],
+  [
+   "envoyer",
+   "to send",
+   "Present: j'envoie · tu envoies · il envoie · elle envoie · nous envoyons · vous envoyez · ils/elles envoient"
+  ],
+  [
+   "essayer",
+   "to try",
+   "Present: j'essaie · tu essaies · il essaie · elle essaie · nous essayons · vous essayez · ils/elles essaient"
+  ],
+  [
+   "étudier",
+   "to study",
+   "Present: j'étudie · tu étudies · il étudie · elle étudie · nous étudions · vous étudiez · ils/elles étudient"
+  ],
+  [
+   "faire",
+   "to do, make",
+   "Present: je fais · tu fais · il fait · elle fait · nous faisons · vous faites · ils/elles font"
+  ],
+  [
+   "fermer",
+   "to close",
+   "Present: je ferme · tu fermes · il ferme · elle ferme · nous fermons · vous fermez · ils/elles ferment"
+  ],
+  [
+   "finir",
+   "to finish",
+   "Present: je finis · tu finis · il finit · elle finit · nous finissons · vous finissez · ils/elles finissent"
+  ],
+  [
+   "habiter",
+   "to live",
+   "Present: j'habite · tu habites · il habite · elle habite · nous habitons · vous habitez · ils/elles habitent"
+  ],
+  [
+   "jouer",
+   "to play",
+   "Present: je joue · tu joues · il joue · elle joue · nous jouons · vous jouez · ils/elles jouent"
+  ],
+  [
+   "laver",
+   "to wash",
+   "Present: je lave · tu laves · il lave · elle lave · nous lavons · vous lavez · ils/elles lavent"
+  ],
+  [
+   "lire",
+   "to read",
+   "Present: je lis · tu lis · il lit · elle lit · nous lisons · vous lisez · ils/elles lisent"
+  ],
+  [
+   "manger",
+   "to eat",
+   "Present: je mange · tu manges · il mange · elle mange · nous mangeons · vous mangez · ils/elles mangent"
+  ],
+  [
+   "marcher",
+   "to walk",
+   "Present: je marche · tu marches · il marche · elle marche · nous marchons · vous marchez · ils/elles marchent"
+  ],
+  [
+   "mettre",
+   "to put, wear",
+   "Present: je mets · tu mets · il met · elle met · nous mettons · vous mettez · ils/elles mettent"
+  ],
+  [
+   "nager",
+   "to swim",
+   "Present: je nage · tu nages · il nage · elle nage · nous nageons · vous nagez · ils/elles nagent"
+  ],
+  [
+   "neiger",
+   "to snow",
+   "Present: je - · tu - · il neige · elle - · nous - · vous - · ils/elles -"
+  ],
+  [
+   "noter",
+   "to write down, note",
+   "Present: je note · tu notes · il note · elle note · nous notons · vous notez · ils/elles notent"
+  ],
+  [
+   "ouvrir",
+   "to open",
+   "Present: j'ouvre · tu ouvres · il ouvre · elle ouvre · nous ouvrons · vous ouvrez · ils/elles ouvrent"
+  ],
+  [
+   "parler",
+   "to speak",
+   "Present: je parle · tu parles · il parle · elle parle · nous parlons · vous parlez · ils/elles parlent"
+  ],
+  [
+   "partir",
+   "to leave",
+   "Present: je pars · tu pars · il part · elle part · nous partons · vous partez · ils/elles partent"
+  ],
+  [
+   "passer",
+   "to pass, spend",
+   "Present: je passe · tu passes · il passe · elle passe · nous passons · vous passez · ils/elles passent"
+  ],
+  [
+   "payer",
+   "to pay",
+   "Present: je paie · tu paies · il paie · elle paie · nous payons · vous payez · ils/elles paient"
+  ],
+  [
+   "pêcher",
+   "to fish",
+   "Present: je pêche · tu pêches · il pêche · elle pêche · nous pêchons · vous pêchez · ils/elles pêchent"
+  ],
+  [
+   "pleuvoir",
+   "to rain",
+   "Present: je - · tu - · il pleut · elle - · nous - · vous - · ils/elles -"
+  ],
+  [
+   "porter",
+   "to wear, carry",
+   "Present: je porte · tu portes · il porte · elle porte · nous portons · vous portez · ils/elles portent"
+  ],
+  [
+   "pouvoir",
+   "can, to be able to",
+   "Present: je peux · tu peux · il peut · elle peut · nous pouvons · vous pouvez · ils/elles peuvent"
+  ],
+  [
+   "préférer",
+   "to prefer",
+   "Present: je préfère · tu préfères · il préfère · elle préfère · nous préférons · vous préférez · ils/elles préfèrent"
+  ],
+  [
+   "prendre",
+   "to take",
+   "Present: je prends · tu prends · il prend · elle prend · nous prenons · vous prenez · ils/elles prennent"
+  ],
+  [
+   "préparer",
+   "to prepare",
+   "Present: je prépare · tu prépares · il prépare · elle prépare · nous préparons · vous préparez · ils/elles préparent"
+  ],
+  [
+   "regarder",
+   "to watch, look at",
+   "Present: je regarde · tu regardes · il regarde · elle regarde · nous regardons · vous regardez · ils/elles regardent"
+  ],
+  [
+   "rentrer",
+   "to go home, return",
+   "Present: je rentre · tu rentres · il rentre · elle rentre · nous rentrons · vous rentrez · ils/elles rentrent"
+  ],
+  [
+   "répéter",
+   "to repeat",
+   "Present: je répète · tu répètes · il répète · elle répète · nous répétons · vous répétez · ils/elles répètent"
+  ],
+  [
+   "réserver",
+   "to book, reserve",
+   "Present: je réserve · tu réserves · il réserve · elle réserve · nous réservons · vous réservez · ils/elles réservent"
+  ],
+  [
+   "rester",
+   "to stay",
+   "Present: je reste · tu restes · il reste · elle reste · nous restons · vous restez · ils/elles restent"
+  ],
+  [
+   "s'appeler",
+   "to be called",
+   "Present: je m'appelle · tu t'appelles · il s'appelle · elle s'appelle · nous nous appelons · vous vous appelez · ils/elles s'appellent"
+  ],
+  [
+   "savoir",
+   "to know",
+   "Present: je sais · tu sais · il sait · elle sait · nous savons · vous savez · ils/elles savent"
+  ],
+  [
+   "skier",
+   "to ski",
+   "Present: je skie · tu skies · il skie · elle skie · nous skions · vous skiez · ils/elles skient"
+  ],
+  [
+   "sonner",
+   "to ring",
+   "Present: je sonne · tu sonnes · il sonne · elle sonne · nous sonnons · vous sonnez · ils/elles sonnent"
+  ],
+  [
+   "sortir",
+   "to go out",
+   "Present: je sors · tu sors · il sort · elle sort · nous sortons · vous sortez · ils/elles sortent"
+  ],
+  [
+   "surfer",
+   "to surf",
+   "Present: je surfe · tu surfes · il surfe · elle surfe · nous surfons · vous surfez · ils/elles surfent"
+  ],
+  [
+   "traduire",
+   "to translate",
+   "Present: je traduis · tu traduis · il traduit · elle traduit · nous traduisons · vous traduisez · ils/elles traduisent"
+  ],
+  [
+   "travailler",
+   "to work",
+   "Present: je travaille · tu travailles · il travaille · elle travaille · nous travaillons · vous travaillez · ils/elles travaillent"
+  ],
+  [
+   "utiliser",
+   "to use",
+   "Present: j'utilise · tu utilises · il utilise · elle utilise · nous utilisons · vous utilisez · ils/elles utilisent"
+  ],
+  [
+   "vendre",
+   "to sell",
+   "Present: je vends · tu vends · il vend · elle vend · nous vendons · vous vendez · ils/elles vendent"
+  ],
+  [
+   "venir",
+   "to come",
+   "Present: je viens · tu viens · il vient · elle vient · nous venons · vous venez · ils/elles viennent"
+  ],
+  [
+   "visiter",
+   "to visit",
+   "Present: je visite · tu visites · il visite · elle visite · nous visitons · vous visitez · ils/elles visitent"
+  ],
+  [
+   "voir",
+   "to see",
+   "Present: je vois · tu vois · il voit · elle voit · nous voyons · vous voyez · ils/elles voient"
+  ],
+  [
+   "vouloir",
+   "to want",
+   "Present: je veux · tu veux · il veut · elle veut · nous voulons · vous voulez · ils/elles veulent"
+  ],
+  [
+   "voyager",
+   "to travel",
+   "Present: je voyage · tu voyages · il voyage · elle voyage · nous voyageons · vous voyagez · ils/elles voyagent"
+  ]
+ ],
+ "demonstratives": [
+  [
+   "ce / cet",
+   "this/these (masc. singular)",
+   "that/those nearby: ce ...-ci / cet ...-ci · further: ce ...-là / cet ...-là"
+  ],
+  [
+   "cette",
+   "this/these (fem. singular)",
+   "that/those nearby: cette ...-ci · further: cette ...-là"
+  ],
+  [
+   "ces",
+   "this/these (masc. plural)",
+   "that/those nearby: ces ...-ci · further: ces ...-là"
+  ],
+  [
+   "ces",
+   "this/these (fem. plural)",
+   "that/those nearby: ces ...-ci · further: ces ...-là"
+  ]
+ ],
+ "possessive": [
+  [
+   "mon (m.) / ma (f.)",
+   "my (je)",
+   "plural: mes"
+  ],
+  [
+   "ton (m.) / ta (f.)",
+   "your (tu)",
+   "plural: tes"
+  ],
+  [
+   "son (m.) / sa (f.)",
+   "his/her/its (il/elle)",
+   "plural: ses"
+  ],
+  [
+   "notre",
+   "our (nous)",
+   "plural: nos"
+  ],
+  [
+   "votre",
+   "your (vous)",
+   "plural: vos"
+  ],
+  [
+   "leur",
+   "their (ils/elles)",
+   "plural: leurs"
+  ]
+ ],
+ "pronouns": [],
+ "years": []
+}
