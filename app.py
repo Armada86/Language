@@ -1,3 +1,4 @@
+import html
 import random
 
 import streamlit as st
@@ -11,7 +12,15 @@ st.markdown("""
 .block-container {max-width: 860px; padding-top: 2rem;}
 .big {font-size: 3rem; line-height: 1;}
 .muted {color: #6b7280; font-size: .9rem;}
-.word-term {font-size: 1.15rem; font-weight: 600;}
+.card {border: 1px solid rgba(128,128,128,.3); border-radius: .6rem; padding: .7rem .9rem; margin-bottom: .6rem;}
+.card .head {display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem;}
+.card .term {font-size: 1.2rem; font-weight: 600;}
+.card .tr {font-size: 1.05rem; opacity: .85;}
+.card .note {color: #6b7280; font-size: .85rem; margin-top: .3rem;}
+table.conj {border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 360px; font-size: .95rem;}
+table.conj td {padding: .15rem .5rem; border-top: 1px solid rgba(128,128,128,.25);}
+table.conj td:first-child {color: #6b7280; width: 38%;}
+table.conj td:last-child {font-weight: 600;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -26,6 +35,36 @@ def go(lang_id=None, cat_id=None):
 
 def plural(n, word="word"):
     return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+PRONOUNS = ["je", "tu", "il", "elle", "nous", "vous", "ils/elles"]
+
+
+def conjugation_rows(notes):
+    """Parse 'Present: je suis · tu es · …' into [(pronoun, form)] in a fixed order."""
+    if not notes.startswith("Present: "):
+        return None
+    parts = [p.strip() for p in notes[len("Present: "):].split(" · ")]
+    if len(parts) != len(PRONOUNS):
+        return None
+    rows = []
+    for pron, part in zip(PRONOUNS, parts):
+        form = part[2:] if part.startswith("j'") else part[len(pron):].strip()
+        rows.append((pron.capitalize() if pron != "ils/elles" else "Ils/Elles", form))
+    return rows
+
+
+def card_html(term, translation, notes):
+    e = html.escape
+    out = f"<div class='card'><div class='head'><span class='term'>{term}</span>" \
+          f"<span class='tr'>{translation}</span></div>"
+    rows = conjugation_rows(notes)
+    if rows:
+        out += "<table class='conj'>" + "".join(
+            f"<tr><td>{e(p)}</td><td>{e(f)}</td></tr>" for p, f in rows) + "</table>"
+    elif notes:
+        out += f"<div class='note'>{e(notes)}</div>"
+    return out + "</div>"
 
 
 # ---- connection check ------------------------------------------------------
@@ -90,6 +129,7 @@ c1, c2, c3 = st.columns(3)
 mode = c1.radio("Show", ["Both", f"{lang['name']} only", "Translation only"], horizontal=False)
 shuffle = c2.toggle("Shuffle", key=f"shuf{cat['id']}")
 reveal = c3.toggle("Reveal hidden side", key=f"rev{cat['id']}")
+edit = st.toggle("Edit mode (show delete buttons)", key=f"edit{cat['id']}")
 
 if shuffle:
     seed = ss.setdefault(f"seed{cat['id']}", random.random())
@@ -103,15 +143,13 @@ else:
     for w in items:
         show_term = mode != "Translation only" or reveal
         show_tr = mode != f"{lang['name']} only" or reveal
-        with st.container(border=True):
-            a, b, d = st.columns([3, 3, 1])
-            a.markdown(f"<span class='word-term'>{w['term']}</span>" if show_term else "•••",
-                       unsafe_allow_html=True)
-            b.markdown(w["translation"] if show_tr else "•••")
-            d.button("🗑️", key=f"del{w['id']}", help="Delete",
-                     on_click=db.delete_word, args=(w["id"],))
-            if w["notes"]:
-                st.caption(w["notes"])
+        st.markdown(card_html(html.escape(w["term"]) if show_term else "•••",
+                              html.escape(w["translation"]) if show_tr else "•••",
+                              w["notes"] if (show_term and show_tr) or reveal else ""),
+                    unsafe_allow_html=True)
+        if edit:
+            st.button(f"🗑️ Delete “{w['term']}”", key=f"del{w['id']}",
+                      on_click=db.delete_word, args=(w["id"],))
 
 with st.expander("➕ Add a word"):
     with st.form(f"add{cat['id']}", clear_on_submit=True):
