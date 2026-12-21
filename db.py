@@ -1,6 +1,8 @@
 """Database layer: Neon (Postgres) via SQLAlchemy. Creates tables and seeds the
 language / group / category structure on first run (idempotent)."""
+import json
 import os
+from pathlib import Path
 
 import streamlit as st
 from sqlalchemy import create_engine, text
@@ -39,6 +41,7 @@ CREATE TABLE IF NOT EXISTS words (
     notes       TEXT NOT NULL DEFAULT '',
     created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_words_category ON words(category_id);
 """
 
@@ -55,12 +58,30 @@ SEED = [
                 ("months", "Months", "🗓️"),
                 ("years", "Years", "⏳"),
                 ("clothes", "Clothes", "👕"),
+                ("food", "Food", "🍽️"),
+                ("colors", "Colors", "🎨"),
+                ("family", "Family", "👨‍👩‍👧"),
+                ("jobs", "Jobs", "💼"),
+                ("animals", "Animals", "🐾"),
+                ("body", "Body", "🫀"),
+                ("countries", "Countries", "🌍"),
+                ("weather", "Weather", "⛅"),
+                ("seasons", "Seasons", "🍂"),
+                ("time", "Time", "⏰"),
+            ]},
+            {"slug": "expressions", "name": "Words & expressions", "icon": "💬", "categories": [
+                ("words", "Words", "💬"),
+                ("adjectives", "Adjectives", "✨"),
+                ("questions", "Questions", "❓"),
+                ("directions", "Directions", "🧭"),
+                ("prepositions", "Prepositions", "📍"),
             ]},
             {"slug": "verbs", "name": "Verbs", "icon": "🏃", "categories": [
                 ("verbs", "Verbs", "🏃"),
             ]},
             {"slug": "pronouns", "name": "Pronouns", "icon": "👤", "categories": [
                 ("pronouns", "Pronouns", "👤"),
+                ("demonstratives", "Demonstrative adjectives", "👉"),
             ]},
             {"slug": "possessive", "name": "Possessive pronouns", "icon": "🤝", "categories": [
                 ("possessive", "Possessive pronouns", "🤝"),
@@ -91,6 +112,7 @@ def engine():
     url = _url()
     eng = create_engine(url, pool_pre_ping=True, pool_recycle=300)
     init(eng)
+    run_imports(eng)
     return eng
 
 
@@ -161,3 +183,28 @@ def delete_word(word_id: int) -> None:
     with engine().begin() as c:
         c.execute(text("DELETE FROM words WHERE id=:i"), {"i": word_id})
     st.cache_data.clear()
+
+
+# One-time bulk imports: (meta key, language code, data file). Each runs once per
+# database; later edits to the words in the app are never overwritten.
+IMPORTS = [("import_fr_v1", "fr", Path(__file__).parent / "data" / "french_words.json")]
+
+
+def run_imports(eng) -> None:
+    with eng.begin() as c:
+        for key, code, path in IMPORTS:
+            if c.execute(text("SELECT 1 FROM meta WHERE key=:k"), {"k": key}).first():
+                continue
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for slug, items in data.items():
+                cid = c.execute(text(
+                    "SELECT c.id FROM categories c JOIN groups g ON g.id=c.group_id "
+                    "JOIN languages l ON l.id=g.language_id WHERE l.code=:l AND c.slug=:s"),
+                    {"l": code, "s": slug}).scalar()
+                if cid is None:
+                    continue
+                for term, translation, notes in items:
+                    c.execute(text("INSERT INTO words (category_id, term, translation, notes) "
+                                   "VALUES (:c,:t,:r,:n)"),
+                              {"c": cid, "t": term, "r": translation, "n": notes})
+            c.execute(text("INSERT INTO meta (key, value) VALUES (:k, 'done')"), {"k": key})
