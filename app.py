@@ -1,3 +1,4 @@
+import base64
 import html
 
 import streamlit as st
@@ -25,7 +26,8 @@ st.markdown("""
 [data-testid="stButtonGroup"] button p {font-size: 1.1rem; font-weight: 600;}
 [class*="st-key-langcard"] [data-testid="stHorizontalBlock"] {flex-wrap: nowrap; gap: .75rem;}
 [class*="st-key-langcard"] [data-testid="stColumn"] {min-width: 0;}
-[class*="st-key-langcard"] [data-testid="stColumn"]:last-child {display: flex; justify-content: flex-end;}
+[class*="st-key-langcard"] [data-testid="stColumn"]:last-child,
+[class*="st-key-langcard"] [data-testid="stColumn"]:last-child [data-testid="stElementContainer"] {display: flex; justify-content: flex-end; width: 100%;}
 [class*="st-key-langcard"] button {width: 4.2rem; height: 4.2rem; padding: 0; border-radius: .9rem;}
 [class*="st-key-langcard"] button p {font-size: 1.8rem;}
 .lang-name {font-size: 1.6rem; font-weight: 700; line-height: 1.2;}
@@ -62,6 +64,13 @@ details.card.rv > summary {padding-right: 5.5rem;}
 details.card .revealed {margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed rgba(128,128,128,.4);}
 .st-key-addword button, .st-key-addword button:hover, .st-key-addword button:focus {
   background: #16a34a !important; border-color: #16a34a !important; color: #fff !important; font-weight: 600;}
+.page-title {font-size: 2.25rem; font-weight: 700; padding: .5rem 0 1rem; line-height: 1.2; margin: 0;}
+@media (min-width: 640px) {
+  [class*="st-key-tile_"] button p:first-child {font-size: 4rem; margin-bottom: .6rem;}
+  [class*="st-key-tile_"] button p:nth-child(2) {font-size: 1.35rem;}
+  [class*="st-key-tile_"] button p:last-child {font-size: 1rem; margin-top: .4rem;}
+  [class*="st-key-tile_"] button p {line-height: 1.25;}
+}
 table.conj {border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 360px; font-size: .95rem;}
 table.conj td {padding: .15rem .5rem; border-top: 1px solid rgba(128,128,128,.25);}
 table.conj td:first-child {color: #6b7280; width: 38%;}
@@ -76,6 +85,23 @@ ss.setdefault("cat_id", None)
 
 def go(lang_id=None, cat_id=None):
     ss.lang_id, ss.cat_id = lang_id, cat_id
+
+
+# Windows has no flag emoji (it shows "FR"), so known flags are drawn as small inline SVG images.
+FLAG_SVG = {
+    "fr": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'>"
+          "<rect width='1' height='2' fill='#0055A4'/><rect x='1' width='1' height='2' fill='#fff'/>"
+          "<rect x='2' width='1' height='2' fill='#EF4135'/></svg>",
+}
+
+
+def flag_html(code, emoji, height="1em"):
+    svg = FLAG_SVG.get(code)
+    if not svg:
+        return emoji
+    src = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+    return (f"<img src='{src}' alt='' style='height:{height};width:auto;border-radius:.2em;"
+            f"vertical-align:-.12em;border:1px solid rgba(128,128,128,.35)'>")
 
 
 def plural(n, word="word"):
@@ -228,7 +254,8 @@ if ss.lang_id not in langs:
     for l in langs.values():
         with st.container(border=True, key=f"langcard{l['id']}"):
             c_flag, c_name, c_btn = st.columns([1, 3, 1.3], vertical_alignment="center")
-            c_flag.markdown(f"<div class='big'>{l['flag']}</div>", unsafe_allow_html=True)
+            c_flag.markdown(f"<div class='big'>{flag_html(l['code'], l['flag'], '3rem')}</div>",
+                            unsafe_allow_html=True)
             c_name.markdown(f"<div class='lang-name'>{l['native_name'] or l['name']}</div>"
                             f"<div class='muted'>{plural(l['word_count'])}</div>",
                             unsafe_allow_html=True)
@@ -244,7 +271,8 @@ cats = {c["id"]: (g, c) for g in tree for c in g["categories"]}
 if ss.cat_id not in cats:
     ss.cat_id = None
     st.button("← All languages", key="backbtn", on_click=go)
-    st.title(f"{lang['flag']} {lang['name']}")
+    st.markdown(f"<h1 class='page-title'>{flag_html(lang['code'], lang['flag'])} {html.escape(lang['name'])}</h1>",
+                unsafe_allow_html=True)
     if st.button("➕ Add word", key="addword", use_container_width=True):
         ss.added = None
         add_word_dialog(lang, tree)
@@ -264,7 +292,8 @@ if ss.cat_id not in cats:
 g, cat = cats[ss.cat_id]
 st.button(f"← {lang['name']}", key="backbtn", on_click=go, args=(lang["id"],))
 st.title(f"{cat['icon']} {cat['name']}")
-st.caption(f"{lang['flag']} {lang['name']} · {g['name']}")
+st.caption(f"{flag_html(lang['code'], lang['flag'], '0.9em')} {lang['name']} · {g['name']}",
+           unsafe_allow_html=True)
 
 items = db.sort_words(cat["slug"], db.words(cat["id"]))
 
