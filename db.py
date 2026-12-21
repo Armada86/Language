@@ -206,7 +206,10 @@ _DATA = Path(__file__).parent / "data"
 IMPORTS = [
     ("import_fr_v1", "fr", _DATA / "french_words.json"),
     ("import_fr_v2", "fr", _DATA / "french_words_v2.json"),  # words missing from v1
+    ("import_fr_v3", "fr", _DATA / "french_words_v3.json"),  # numbers 0-100, 12 months
 ]
+# Imports whose words are only added when the category doesn't already have that term.
+SKIP_EXISTING = {"import_fr_v3"}
 
 
 def run_imports(eng) -> None:
@@ -222,7 +225,14 @@ def run_imports(eng) -> None:
                     {"l": code, "s": slug}).scalar()
                 if cid is None:
                     continue
+                have = set()
+                if key in SKIP_EXISTING:
+                    have = {_norm(t) for (t,) in c.execute(
+                        text("SELECT term FROM words WHERE category_id=:c"), {"c": cid})}
                 for term, translation, notes in items:
+                    if _norm(term) in have:
+                        continue
+                    have.add(_norm(term))
                     c.execute(text("INSERT INTO words (category_id, term, translation, notes) "
                                    "VALUES (:c,:t,:r,:n)"),
                               {"c": cid, "t": term, "r": translation, "n": notes})
@@ -237,11 +247,25 @@ NATURAL_ORDER = {
     "days": ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"],
     "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
                "septembre", "octobre", "novembre", "décembre"],
-    "numbers": ["zéro", "un", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit",
-                "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize",
-                "dix-sept", "dix-huit", "dix-neuf", "vingt", "vingt-cinq", "trente",
-                "quarante", "cinquante", "soixante", "soixante-dix", "quatre-vingts",
-                "quatre-vingt-dix", "cent", "mille"],
+    "numbers": [
+        "zéro", "un", "deux", "trois", "quatre", "cinq",
+        "six", "sept", "huit", "neuf", "dix", "onze",
+        "douze", "treize", "quatorze", "quinze", "seize", "dix-sept",
+        "dix-huit", "dix-neuf", "vingt", "vingt et un", "vingt-deux", "vingt-trois",
+        "vingt-quatre", "vingt-cinq", "vingt-six", "vingt-sept", "vingt-huit", "vingt-neuf",
+        "trente", "trente et un", "trente-deux", "trente-trois", "trente-quatre", "trente-cinq",
+        "trente-six", "trente-sept", "trente-huit", "trente-neuf", "quarante", "quarante et un",
+        "quarante-deux", "quarante-trois", "quarante-quatre", "quarante-cinq", "quarante-six", "quarante-sept",
+        "quarante-huit", "quarante-neuf", "cinquante", "cinquante et un", "cinquante-deux", "cinquante-trois",
+        "cinquante-quatre", "cinquante-cinq", "cinquante-six", "cinquante-sept", "cinquante-huit", "cinquante-neuf",
+        "soixante", "soixante et un", "soixante-deux", "soixante-trois", "soixante-quatre", "soixante-cinq",
+        "soixante-six", "soixante-sept", "soixante-huit", "soixante-neuf", "soixante-dix", "soixante et onze",
+        "soixante-douze", "soixante-treize", "soixante-quatorze", "soixante-quinze", "soixante-seize", "soixante-dix-sept",
+        "soixante-dix-huit", "soixante-dix-neuf", "quatre-vingts", "quatre-vingt-un", "quatre-vingt-deux", "quatre-vingt-trois",
+        "quatre-vingt-quatre", "quatre-vingt-cinq", "quatre-vingt-six", "quatre-vingt-sept", "quatre-vingt-huit", "quatre-vingt-neuf",
+        "quatre-vingt-dix", "quatre-vingt-onze", "quatre-vingt-douze", "quatre-vingt-treize", "quatre-vingt-quatorze", "quatre-vingt-quinze",
+        "quatre-vingt-seize", "quatre-vingt-dix-sept", "quatre-vingt-dix-huit", "quatre-vingt-dix-neuf", "cent",
+    ],
     "seasons": ["printemps", "été", "automne", "hiver"],
     "pronouns": ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"],
     "possessive": None,
