@@ -13,4 +13,4 @@ Edit the `SEED` list in `db.py` to add languages/groups/categories; it syncs on 
 Local: `pip install -r requirements.txt && streamlit run app.py`.
 
 ## Add word button
-On a language page, **➕ Add word** files a new word automatically: Claude finds the category and translation (and the present tense for verbs). Set `ANTHROPIC_API_KEY` in the app's secrets (optionally `ANTHROPIC_MODEL`). Without a key the dialog asks you to pick the category and translation yourself.
+On a language page, **➕ Add word** opens a form: type the word and its translation and choose the category. For verbs you can also fill in the present tense. No API keys are involved.

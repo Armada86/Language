@@ -2,7 +2,6 @@ import html
 
 import streamlit as st
 
-import classify
 import db
 
 st.set_page_config(page_title="Triolingo", page_icon="📚", layout="centered")
@@ -143,57 +142,67 @@ def pronoun_table_html(items, first_header="Person"):
     return out + "</tbody></table></div>"
 
 
+NOT_ADDABLE = {"pronouns", "possessive", "demonstratives"}  # shown as tables, not word lists
+VERB_PRONOUNS = ["je", "tu", "il", "elle", "nous", "vous", "ils/elles"]
+
+
+def present_tense_note(forms):
+    """['mange', 'manges', …] -> 'Present: je mange · tu manges · …' (empty if nothing entered)."""
+    if not any(f.strip() for f in forms):
+        return ""
+    parts = []
+    for pron, form in zip(VERB_PRONOUNS, forms):
+        form = form.strip()
+        if pron == "je" and form[:1].lower() in "aeiouhéèêàâîôû":
+            parts.append(f"j'{form}")
+        else:
+            parts.append(f"{pron} {form}")
+    return "Present: " + " · ".join(parts)
+
+
 @st.dialog("Add a word")
 def add_word_dialog(lang, tree):
     ss.setdefault("nw", 0)
-    all_cats = [{"id": c["id"], "slug": c["slug"], "name": c["name"], "group": g["name"], "icon": c["icon"]}
-                for g in tree for c in g["categories"]]
-    addable = [c for c in all_cats if c["slug"] not in classify.NOT_ADDABLE]
-    by_slug = {c["slug"]: c for c in addable}
+    n = ss.nw
+    addable = [(c, g) for g in tree for c in g["categories"] if c["slug"] not in NOT_ADDABLE]
+    label = {c["id"]: f"{g['name']} › {c['name']}" for c, g in addable}
+    by_id = {c["id"]: c for c, _ in addable}
 
     done = ss.get("added")
     if done:
-        st.success(f"✅ Word added: **{done['term']}** — {done['translation']}  \n"
-                   f"{done['icon']} {done['category']}")
+        st.success(f"✅ Word added: **{done['term']}** — {done['translation']}  \n{done['where']}")
         if st.button("↩ Undo", key="undo_add"):
             db.delete_word(done["id"])
             ss.added = None
             st.rerun(scope="fragment")
 
-    word = st.text_input(f"Word or phrase ({lang['name']} or English)", key=f"newword_{ss.nw}")
-    ai = classify.available()
-    if ai:
-        st.caption("The category and translation are found automatically.")
-    else:
-        st.info("Automatic category and translation need an `ANTHROPIC_API_KEY` in the app's secrets. "
-                "Until then, choose them yourself.")
-        label = {c["slug"]: f"{c['group']} › {c['name']}" for c in addable}
-        manual_cat = st.selectbox("Category", list(label), format_func=label.get)
-        manual_tr = st.text_input("Translation", key=f"newtr_{ss.nw}")
+    word = st.text_input(lang["name"], key=f"nw_term_{n}")
+    translation = st.text_input("Translation", key=f"nw_tr_{n}")
+    cat_id = st.selectbox("Category", list(label), format_func=label.get, index=None,
+                          placeholder="Choose a category", key=f"nw_cat_{n}")
+    notes, forms = "", []
+    if cat_id and by_id[cat_id]["slug"] == "verbs":
+        st.caption("Present tense (optional)")
+        for i, pron in enumerate(VERB_PRONOUNS):
+            forms.append(st.text_input(pron.capitalize(), key=f"nw_f{i}_{n}"))
+        notes = present_tense_note(forms)
+    elif cat_id:
+        notes = st.text_input("Notes (optional)", key=f"nw_notes_{n}").strip()
 
     if st.button("Add", type="primary", key="do_add", use_container_width=True):
-        if not word.strip():
-            st.warning("Type a word first.")
+        if not word.strip() or not translation.strip() or not cat_id:
+            st.warning("Fill in the word, its translation and the category.")
             return
-        try:
-            if ai:
-                with st.spinner("Finding the category and translation…"):
-                    r = classify.classify_word(word.strip(), lang["name"], all_cats)
-            else:
-                if not manual_tr.strip():
-                    st.warning("Add the translation too.")
-                    return
-                r = {"term": word.strip(), "translation": manual_tr.strip(), "category": manual_cat, "notes": ""}
-        except Exception as e:  # noqa: BLE001
-            st.error(f"Couldn't add the word: {e}")
+        cat = by_id[cat_id]
+        if cat["slug"] == "verbs" and any(forms) and not all(f.strip() for f in forms):
+            st.warning("Fill in all seven present-tense forms, or leave them all empty.")
             return
-        cat = by_slug[r["category"]]
-        if db.word_exists(cat["id"], r["term"]):
-            st.warning(f"“{r['term']}” is already in {cat['name']}.")
+        if db.word_exists(cat_id, word):
+            st.warning(f"“{word.strip()}” is already in {cat['name']}.")
             return
-        new_id = db.add_word(cat["id"], r["term"], r["translation"], r["notes"])
-        ss.added = {"id": new_id, "term": r["term"], "translation": r["translation"],
-                    "category": f"{cat['group']} › {cat['name']}", "icon": cat["icon"]}
+        new_id = db.add_word(cat_id, word, translation, notes)
+        ss.added = {"id": new_id, "term": word.strip(), "translation": translation.strip(),
+                    "where": f"{cat['icon']} {label[cat_id]}"}
         ss.nw += 1
         st.rerun(scope="fragment")
 
