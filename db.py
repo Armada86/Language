@@ -187,7 +187,11 @@ def delete_word(word_id: int) -> None:
 
 # One-time bulk imports: (meta key, language code, data file). Each runs once per
 # database; later edits to the words in the app are never overwritten.
-IMPORTS = [("import_fr_v1", "fr", Path(__file__).parent / "data" / "french_words.json")]
+_DATA = Path(__file__).parent / "data"
+IMPORTS = [
+    ("import_fr_v1", "fr", _DATA / "french_words.json"),
+    ("import_fr_v2", "fr", _DATA / "french_words_v2.json"),  # words missing from v1
+]
 
 
 def run_imports(eng) -> None:
