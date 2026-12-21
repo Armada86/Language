@@ -11,3 +11,6 @@ Edit the `SEED` list in `db.py` to add languages/groups/categories; it syncs on 
 3. Main file: `app.py`. Tables are created automatically on first run.
 
 Local: `pip install -r requirements.txt && streamlit run app.py`.
+
+## Add word button
+On a language page, **➕ Add word** opens a form: type the word and its translation and choose the category. For verbs you can also fill in the present tense. No API keys are involved.

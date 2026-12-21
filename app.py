@@ -60,6 +60,8 @@ details.card.rv > summary::after {content: "Reveal"; transform: translateY(-50%)
 details.card.rv[open] > summary::after {content: "Hide"; transform: translateY(-50%); color: #6b7280; border-color: rgba(128,128,128,.5);}
 details.card.rv > summary {padding-right: 5.5rem;}
 details.card .revealed {margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed rgba(128,128,128,.4);}
+.st-key-addword button, .st-key-addword button:hover, .st-key-addword button:focus {
+  background: #16a34a !important; border-color: #16a34a !important; color: #fff !important; font-weight: 600;}
 table.conj {border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 360px; font-size: .95rem;}
 table.conj td {padding: .15rem .5rem; border-top: 1px solid rgba(128,128,128,.25);}
 table.conj td:first-child {color: #6b7280; width: 38%;}
@@ -140,6 +142,71 @@ def pronoun_table_html(items, first_header="Person"):
     return out + "</tbody></table></div>"
 
 
+NOT_ADDABLE = {"pronouns", "possessive", "demonstratives"}  # shown as tables, not word lists
+VERB_PRONOUNS = ["je", "tu", "il", "elle", "nous", "vous", "ils/elles"]
+
+
+def present_tense_note(forms):
+    """['mange', 'manges', …] -> 'Present: je mange · tu manges · …' (empty if nothing entered)."""
+    if not any(f.strip() for f in forms):
+        return ""
+    parts = []
+    for pron, form in zip(VERB_PRONOUNS, forms):
+        form = form.strip()
+        if pron == "je" and form[:1].lower() in "aeiouhéèêàâîôû":
+            parts.append(f"j'{form}")
+        else:
+            parts.append(f"{pron} {form}")
+    return "Present: " + " · ".join(parts)
+
+
+@st.dialog("Add a word")
+def add_word_dialog(lang, tree):
+    ss.setdefault("nw", 0)
+    n = ss.nw
+    addable = [(c, g) for g in tree for c in g["categories"] if c["slug"] not in NOT_ADDABLE]
+    label = {c["id"]: f"{g['name']} › {c['name']}" for c, g in addable}
+    by_id = {c["id"]: c for c, _ in addable}
+
+    done = ss.get("added")
+    if done:
+        st.success(f"✅ Word added: **{done['term']}** — {done['translation']}  \n{done['where']}")
+        if st.button("↩ Undo", key="undo_add"):
+            db.delete_word(done["id"])
+            ss.added = None
+            st.rerun(scope="fragment")
+
+    word = st.text_input(lang["name"], key=f"nw_term_{n}")
+    translation = st.text_input("Translation", key=f"nw_tr_{n}")
+    cat_id = st.selectbox("Category", list(label), format_func=label.get, index=None,
+                          placeholder="Choose a category", key=f"nw_cat_{n}")
+    notes, forms = "", []
+    if cat_id and by_id[cat_id]["slug"] == "verbs":
+        st.caption("Present tense (optional)")
+        for i, pron in enumerate(VERB_PRONOUNS):
+            forms.append(st.text_input(pron.capitalize(), key=f"nw_f{i}_{n}"))
+        notes = present_tense_note(forms)
+    elif cat_id:
+        notes = st.text_input("Notes (optional)", key=f"nw_notes_{n}").strip()
+
+    if st.button("Add", type="primary", key="do_add", use_container_width=True):
+        if not word.strip() or not translation.strip() or not cat_id:
+            st.warning("Fill in the word, its translation and the category.")
+            return
+        cat = by_id[cat_id]
+        if cat["slug"] == "verbs" and any(forms) and not all(f.strip() for f in forms):
+            st.warning("Fill in all seven present-tense forms, or leave them all empty.")
+            return
+        if db.word_exists(cat_id, word):
+            st.warning(f"“{word.strip()}” is already in {cat['name']}.")
+            return
+        new_id = db.add_word(cat_id, word, translation, notes)
+        ss.added = {"id": new_id, "term": word.strip(), "translation": translation.strip(),
+                    "where": f"{cat['icon']} {label[cat_id]}"}
+        ss.nw += 1
+        st.rerun(scope="fragment")
+
+
 # ---- connection check ------------------------------------------------------
 try:
     db.engine()
@@ -178,6 +245,9 @@ if ss.cat_id not in cats:
     ss.cat_id = None
     st.button("← All languages", key="backbtn", on_click=go)
     st.title(f"{lang['flag']} {lang['name']}")
+    if st.button("➕ Add word", key="addword", use_container_width=True):
+        ss.added = None
+        add_word_dialog(lang, tree)
     for g in tree:
         st.subheader(f"{g['icon']} {g['name']}")
         cs = g["categories"]

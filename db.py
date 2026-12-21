@@ -192,11 +192,19 @@ def words(category_id: int):
                  c=category_id)
 
 
-def add_word(category_id: int, term: str, translation: str, notes: str = "") -> None:
+def add_word(category_id: int, term: str, translation: str, notes: str = "") -> int:
     with engine().begin() as c:
-        c.execute(text("INSERT INTO words (category_id, term, translation, notes) VALUES (:c,:t,:r,:n)"),
-                  {"c": category_id, "t": term.strip(), "r": translation.strip(), "n": notes.strip()})
+        new_id = c.execute(text(
+            "INSERT INTO words (category_id, term, translation, notes) VALUES (:c,:t,:r,:n) RETURNING id"),
+            {"c": category_id, "t": term.strip(), "r": translation.strip(), "n": notes.strip()}).scalar_one()
     st.cache_data.clear()
+    return new_id
+
+
+def word_exists(category_id: int, term: str) -> bool:
+    with engine().connect() as c:
+        rows = c.execute(text("SELECT term FROM words WHERE category_id=:c"), {"c": category_id}).all()
+    return any(_norm(t) == _norm(term) for (t,) in rows)
 
 
 def delete_word(word_id: int) -> None:
