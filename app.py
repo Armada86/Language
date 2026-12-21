@@ -16,6 +16,8 @@ st.markdown("""
 .card .term {font-size: 1.2rem; font-weight: 600;}
 .card .tr {font-size: 1.05rem; opacity: .85;}
 .card .note {color: #6b7280; font-size: .85rem; margin-top: .3rem;}
+[data-testid="stButtonGroup"] button {min-height: 3.2rem;}
+[data-testid="stButtonGroup"] button p {font-size: 1.1rem; font-weight: 600;}
 table.conj {border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 360px; font-size: .95rem;}
 table.conj td {padding: .15rem .5rem; border-top: 1px solid rgba(128,128,128,.25);}
 table.conj td:first-child {color: #6b7280; width: 38%;}
@@ -124,15 +126,17 @@ st.caption(f"{lang['flag']} {lang['name']} · {g['name']}")
 
 items = db.words(cat["id"])
 
-mode = st.radio("Show", ["Both", f"{lang['name']} only", "Translation only"], horizontal=True)
+LANG_ONLY, TR_ONLY = lang["name"], "Translation"
+mode = st.segmented_control("Show", ["Both", LANG_ONLY, TR_ONLY], default="Both",
+                            key="show_mode", width="stretch") or "Both"
 
 if not items:
     st.info("No words here yet. They will appear once imported — or add one below.")
 else:
     st.markdown(f"<div class='muted'>{plural(len(items))}</div>", unsafe_allow_html=True)
     for w in items:
-        show_term = mode != "Translation only"
-        show_tr = mode != f"{lang['name']} only"
+        show_term = mode != TR_ONLY
+        show_tr = mode != LANG_ONLY
         st.markdown(card_html(html.escape(w["term"]) if show_term else "•••",
                               html.escape(w["translation"]) if show_tr else "•••",
                               w["notes"] if show_term and show_tr else ""),
