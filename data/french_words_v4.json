@@ -1,0 +1,44 @@
+{
+ "pronouns": [
+  [
+   "je",
+   "I",
+   "Subject=je / j'|Direct=me / m'|Indirect=me / m'|Reflexive=me / m'|Stressed=moi"
+  ],
+  [
+   "tu",
+   "you",
+   "Subject=tu|Direct=te / t'|Indirect=te / t'|Reflexive=te / t'|Stressed=toi"
+  ],
+  [
+   "il",
+   "he",
+   "Subject=il|Direct=le / l'|Indirect=lui|Reflexive=se / s'|Stressed=lui"
+  ],
+  [
+   "elle",
+   "she",
+   "Subject=elle|Direct=la / l'|Indirect=lui|Reflexive=se / s'|Stressed=elle"
+  ],
+  [
+   "nous",
+   "we",
+   "Subject=nous|Direct=nous|Indirect=nous|Reflexive=nous|Stressed=nous"
+  ],
+  [
+   "vous",
+   "you (pl.)",
+   "Subject=vous|Direct=vous|Indirect=vous|Reflexive=vous|Stressed=vous"
+  ],
+  [
+   "ils",
+   "they (m.)",
+   "Subject=ils|Direct=les|Indirect=leur|Reflexive=se / s'|Stressed=eux"
+  ],
+  [
+   "elles",
+   "they (f.)",
+   "Subject=elles|Direct=les|Indirect=leur|Reflexive=se / s'|Stressed=elles"
+  ]
+ ]
+}

@@ -48,6 +48,13 @@ details.card[open] > summary::after {transform: translateY(-50%) rotate(180deg);
 [class*="st-key-langcard"] button, [class*="st-key-langcard"] button:hover, [class*="st-key-langcard"] button:focus,
 [class*="st-key-langcard"] button:active {background: #16a34a !important; border-color: #16a34a !important; color: #fff !important;}
 [class*="st-key-langcard"] button:hover {background: #15803d !important; border-color: #15803d !important;}
+div.ptable-wrap {overflow-x: auto; margin-top: .5rem;}
+table.ptable {border-collapse: collapse; width: 100%;}
+table.ptable th {text-align: left; font-size: .6rem; text-transform: uppercase; letter-spacing: .03em; color: #6b7280;
+  padding: .4rem .3rem; border-bottom: 2px solid rgba(128,128,128,.4);}
+table.ptable td {padding: .55rem .3rem; border-bottom: 1px solid rgba(128,128,128,.25); font-weight: 600; font-size: .85rem;}
+table.ptable td.who {font-weight: 400; color: #6b7280;}
+table.ptable tbody tr:nth-child(even) {background: rgba(128,128,128,.06);}
 table.conj {border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 360px; font-size: .95rem;}
 table.conj td {padding: .15rem .5rem; border-top: 1px solid rgba(128,128,128,.25);}
 table.conj td:first-child {color: #6b7280; width: 38%;}
@@ -97,6 +104,25 @@ def card_html(term, translation, notes):
     if notes:
         out += f"<div class='note'>{e(notes)}</div>"
     return out + "</div>"
+
+
+PRONOUN_EXTRAS = "on = we / one (subject) · y = there / to it · en = of it / some"
+
+
+def pronoun_table_html(items):
+    """Pronoun types as columns, persons as rows. Each word's notes are 'Type=form|Type=form'."""
+    parsed = [(w["term"], w["translation"], dict(p.split("=", 1) for p in w["notes"].split("|") if "=" in p))
+              for w in items]
+    if not parsed:
+        return ""
+    heads = list(parsed[0][2])
+    e = html.escape
+    out = "<div class='ptable-wrap'><table class='ptable'><thead><tr><th>Person</th>"
+    out += "".join(f"<th>{e(h)}</th>" for h in heads) + "</tr></thead><tbody>"
+    for _term, english, forms in parsed:
+        out += f"<tr><td class='who'>{e(english)}</td>" + "".join(
+            f"<td>{e(forms.get(h, ''))}</td>" for h in heads) + "</tr>"
+    return out + "</tbody></table></div>"
 
 
 # ---- connection check ------------------------------------------------------
@@ -156,6 +182,11 @@ st.title(f"{cat['icon']} {cat['name']}")
 st.caption(f"{lang['flag']} {lang['name']} · {g['name']}")
 
 items = db.sort_words(cat["slug"], db.words(cat["id"]))
+
+if cat["slug"] == "pronouns":
+    st.markdown(pronoun_table_html(items), unsafe_allow_html=True)
+    st.caption(PRONOUN_EXTRAS)
+    st.stop()
 
 LANG_ONLY, TR_ONLY = lang["name"], "Translation"
 mode = st.segmented_control("Show", ["Both", LANG_ONLY, TR_ONLY], default="Both",

@@ -75,13 +75,13 @@ SEED = [
                 ("questions", "Questions", "❓"),
                 ("directions", "Directions", "🧭"),
                 ("prepositions", "Prepositions", "📍"),
+                ("demonstratives", "Demonstrative adjectives", "👉"),
             ]},
             {"slug": "verbs", "name": "Verbs", "icon": "🏃", "categories": [
                 ("verbs", "Verbs", "🏃"),
             ]},
             {"slug": "pronouns", "name": "Pronouns", "icon": "👤", "categories": [
                 ("pronouns", "Pronouns", "👤"),
-                ("demonstratives", "Demonstrative adjectives", "👉"),
             ]},
             {"slug": "possessive", "name": "Possessive pronouns", "icon": "🤝", "categories": [
                 ("possessive", "Possessive pronouns", "🤝"),
@@ -136,6 +136,11 @@ def init(eng) -> None:
                 gid = c.execute(text("SELECT id FROM groups WHERE language_id=:l AND slug=:s"),
                                 {"l": lid, "s": g["slug"]}).scalar_one()
                 for ci, (slug, name, icon) in enumerate(g["categories"]):
+                    # A category moved from another group keeps its words.
+                    c.execute(text(
+                        "UPDATE categories SET group_id=:g WHERE slug=:s AND group_id<>:g "
+                        "AND group_id IN (SELECT id FROM groups WHERE language_id=:l)"),
+                        {"g": gid, "s": slug, "l": lid})
                     c.execute(text(
                         "INSERT INTO categories (group_id, slug, name, icon, position) VALUES (:g,:s,:n,:i,:p) "
                         "ON CONFLICT (group_id, slug) DO UPDATE SET name=:n, icon=:i, position=:p"),
@@ -207,6 +212,7 @@ IMPORTS = [
     ("import_fr_v1", "fr", _DATA / "french_words.json"),
     ("import_fr_v2", "fr", _DATA / "french_words_v2.json"),  # words missing from v1
     ("import_fr_v3", "fr", _DATA / "french_words_v3.json"),  # numbers 0-100, 12 months
+    ("import_fr_v4", "fr", _DATA / "french_words_v4.json"),  # pronoun table
 ]
 # Imports whose words are only added when the category doesn't already have that term.
 SKIP_EXISTING = {"import_fr_v3"}
