@@ -120,6 +120,26 @@ def card_html(term, translation, notes, hide=None):
     return f"<div class='card'><div class='head'>{head}</div>{extras_html(notes)}</div>"
 
 
+PRONOUN_EXTRAS = "on = we / one (subject) · y = there / to it · en = of it / some"
+
+
+def pronoun_table_html(items, first_header="Person"):
+    """Types as columns, persons/owners as rows. Each word's notes are '[TABLE:]Type=form|Type=form'."""
+    parsed = [(w["term"], w["translation"],
+               dict(p.split("=", 1) for p in w["notes"].removeprefix("TABLE:").split("|") if "=" in p))
+              for w in items]
+    if not parsed:
+        return ""
+    heads = list(parsed[0][2])
+    e = html.escape
+    out = f"<div class='ptable-wrap'><table class='ptable'><thead><tr><th>{e(first_header)}</th>"
+    out += "".join(f"<th>{e(h)}</th>" for h in heads) + "</tr></thead><tbody>"
+    for _term, english, forms in parsed:
+        out += f"<tr><td class='who'>{e(english)}</td>" + "".join(
+            f"<td>{e(forms.get(h, ''))}</td>" for h in heads) + "</tr>"
+    return out + "</tbody></table></div>"
+
+
 # ---- connection check ------------------------------------------------------
 try:
     db.engine()
