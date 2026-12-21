@@ -55,6 +55,11 @@ table.ptable th {text-align: left; font-size: .6rem; text-transform: uppercase; 
 table.ptable td {padding: .55rem .3rem; border-bottom: 1px solid rgba(128,128,128,.25); font-weight: 600; font-size: .85rem;}
 table.ptable td.who {font-weight: 400; color: #6b7280;}
 table.ptable tbody tr:nth-child(even) {background: rgba(128,128,128,.06);}
+details.card.rv > summary::after {content: "Reveal"; transform: translateY(-50%); right: 0; opacity: 1; font-size: .8rem; font-weight: 600;
+  color: #16a34a; border: 1.5px solid #16a34a; border-radius: .5rem; padding: .25rem .6rem;}
+details.card.rv[open] > summary::after {content: "Hide"; transform: translateY(-50%); color: #6b7280; border-color: rgba(128,128,128,.5);}
+details.card.rv > summary {padding-right: 5.5rem;}
+details.card .revealed {margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed rgba(128,128,128,.4);}
 table.conj {border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 360px; font-size: .95rem;}
 table.conj td {padding: .15rem .5rem; border-top: 1px solid rgba(128,128,128,.25);}
 table.conj td:first-child {color: #6b7280; width: 38%;}
@@ -92,38 +97,27 @@ def conjugation_rows(notes):
     return rows
 
 
-def card_html(term, translation, notes):
+def extras_html(notes):
     e = html.escape
-    head = f"<span class='term'>{term}</span><span class='tr'>{translation}</span>"
     rows = conjugation_rows(notes)
     if rows:
-        table = "<table class='conj'>" + "".join(
+        return "<table class='conj'>" + "".join(
             f"<tr><td>{e(p)}</td><td>{e(f)}</td></tr>" for p, f in rows) + "</table>"
-        return (f"<details class='card'><summary class='head'>{head}</summary>{table}</details>")
-    out = f"<div class='card'><div class='head'>{head}</div>"
-    if notes:
-        out += f"<div class='note'>{e(notes)}</div>"
-    return out + "</div>"
+    return f"<div class='note'>{e(notes)}</div>" if notes else ""
 
 
-PRONOUN_EXTRAS = "on = we / one (subject) · y = there / to it · en = of it / some"
-
-
-def pronoun_table_html(items, first_header="Person"):
-    """Types as columns, persons/owners as rows. Each word's notes are '[TABLE:]Type=form|Type=form'."""
-    parsed = [(w["term"], w["translation"],
-               dict(p.split("=", 1) for p in w["notes"].removeprefix("TABLE:").split("|") if "=" in p))
-              for w in items]
-    if not parsed:
-        return ""
-    heads = list(parsed[0][2])
+def card_html(term, translation, notes, hide=None):
+    """hide: None shows both sides; 'tr' or 'term' hides that side behind a tap-to-reveal button."""
     e = html.escape
-    out = f"<div class='ptable-wrap'><table class='ptable'><thead><tr><th>{e(first_header)}</th>"
-    out += "".join(f"<th>{e(h)}</th>" for h in heads) + "</tr></thead><tbody>"
-    for _term, english, forms in parsed:
-        out += f"<tr><td class='who'>{e(english)}</td>" + "".join(
-            f"<td>{e(forms.get(h, ''))}</td>" for h in heads) + "</tr>"
-    return out + "</tbody></table></div>"
+    term, translation = e(term), e(translation)
+    if hide:
+        shown, hidden = (term, translation) if hide == "tr" else (translation, term)
+        return (f"<details class='card rv'><summary class='head'><span class='term'>{shown}</span></summary>"
+                f"<div class='revealed'><span class='term'>{hidden}</span></div>{extras_html(notes)}</details>")
+    head = f"<span class='term'>{term}</span><span class='tr'>{translation}</span>"
+    if conjugation_rows(notes):
+        return f"<details class='card'><summary class='head'>{head}</summary>{extras_html(notes)}</details>"
+    return f"<div class='card'><div class='head'>{head}</div>{extras_html(notes)}</div>"
 
 
 # ---- connection check ------------------------------------------------------
@@ -204,13 +198,11 @@ if not items:
     st.info("No words here yet. They will appear once imported — or add one below.")
 else:
     st.markdown(f"<div class='muted'>{plural(len(items))}</div>", unsafe_allow_html=True)
-    for w in items:
-        show_term = mode != TR_ONLY
-        show_tr = mode != LANG_ONLY
-        st.markdown(card_html(html.escape(w["term"]) if show_term else "•••",
-                              html.escape(w["translation"]) if show_tr else "•••",
-                              w["notes"] if show_term and show_tr else ""),
-                    unsafe_allow_html=True)
+    hide = {LANG_ONLY: "tr", TR_ONLY: "term"}.get(mode)
+    # Keyed by mode so switching modes starts with every card closed again.
+    with st.container(key=f"cards_{cat['id']}_{mode}"):
+        for w in items:
+            st.markdown(card_html(w["term"], w["translation"], w["notes"], hide), unsafe_allow_html=True)
 
 if is_poss:
     st.subheader("Possessive pronouns")
