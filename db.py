@@ -2,6 +2,7 @@
 language / group / category structure on first run (idempotent)."""
 import json
 import os
+import unicodedata
 from pathlib import Path
 
 import streamlit as st
@@ -212,3 +213,37 @@ def run_imports(eng) -> None:
                                    "VALUES (:c,:t,:r,:n)"),
                               {"c": cid, "t": term, "r": translation, "n": notes})
             c.execute(text("INSERT INTO meta (key, value) VALUES (:k, 'done')"), {"k": key})
+
+
+# ---- ordering ---------------------------------------------------------------
+# Words are sorted alphabetically (accent-insensitive) unless the category has a
+# natural order below. Listed words come first, in that order; anything else in
+# the category follows alphabetically. A value of None keeps the stored order.
+NATURAL_ORDER = {
+    "days": ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"],
+    "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+               "septembre", "octobre", "novembre", "décembre"],
+    "numbers": ["zéro", "un", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit",
+                "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize",
+                "dix-sept", "dix-huit", "dix-neuf", "vingt", "vingt-cinq", "trente",
+                "quarante", "cinquante", "soixante", "soixante-dix", "quatre-vingts",
+                "quatre-vingt-dix", "cent", "mille"],
+    "seasons": ["printemps", "été", "automne", "hiver"],
+    "pronouns": ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"],
+    "possessive": None,
+    "demonstratives": None,
+}
+
+
+def _norm(s: str) -> str:
+    s = s.casefold().replace("œ", "oe").replace("æ", "ae")
+    s = unicodedata.normalize("NFD", s)
+    return "".join(ch for ch in s if not unicodedata.combining(ch)).lstrip("'’-. ")
+
+
+def sort_words(category_slug: str, items: list) -> list:
+    if category_slug in NATURAL_ORDER and NATURAL_ORDER[category_slug] is None:
+        return list(items)
+    order = {_norm(t): i for i, t in enumerate(NATURAL_ORDER.get(category_slug) or [])}
+    return sorted(items, key=lambda w: (order.get(_norm(w["term"]), len(order)),
+                                        _norm(w["term"]), _norm(w["translation"])))
