@@ -1,0 +1,34 @@
+{
+ "possessive": [
+  [
+   "le mien",
+   "mine",
+   "TABLE:Masc. sing.=le mien|Fem. sing.=la mienne|Masc. pl.=les miens|Fem. pl.=les miennes"
+  ],
+  [
+   "le tien",
+   "yours (informal)",
+   "TABLE:Masc. sing.=le tien|Fem. sing.=la tienne|Masc. pl.=les tiens|Fem. pl.=les tiennes"
+  ],
+  [
+   "le sien",
+   "his / hers",
+   "TABLE:Masc. sing.=le sien|Fem. sing.=la sienne|Masc. pl.=les siens|Fem. pl.=les siennes"
+  ],
+  [
+   "le nôtre",
+   "ours",
+   "TABLE:Masc. sing.=le nôtre|Fem. sing.=la nôtre|Masc. pl.=les nôtres|Fem. pl.=les nôtres"
+  ],
+  [
+   "le vôtre",
+   "yours (formal / pl.)",
+   "TABLE:Masc. sing.=le vôtre|Fem. sing.=la vôtre|Masc. pl.=les vôtres|Fem. pl.=les vôtres"
+  ],
+  [
+   "le leur",
+   "theirs",
+   "TABLE:Masc. sing.=le leur|Fem. sing.=la leur|Masc. pl.=les leurs|Fem. pl.=les leurs"
+  ]
+ ]
+}
